@@ -1384,7 +1384,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                             <div class="speaking-ring" id="speakingRing"></div>
                             🎙️
                         </div>
-                        <div class="video-title-caption">Sample preview · simulated audio</div>
+                        <div class="video-title-caption">Sample preview · English voiceover</div>
                         <div class="video-status-subtitle" id="videoStatusSub">
                             <span style="width:6px;height:6px;border-radius:50%;background:currentColor;"></span>
                             <span id="videoStatusText">Ready (Spacebar = Play)</span>
@@ -1404,7 +1404,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                         <button class="transport-btn" id="btnStepBack" title="Step Back 1s">◀</button>
                         <button class="transport-btn btn-play" id="btnPlayPause">PLAY</button>
                         <button class="transport-btn" id="btnStepForward" title="Step Forward 1s">▶</button>
-                        <button class="transport-btn" id="btnAudioMute" title="Toggle Simulator Audio">🔊</button>
+                        <button class="transport-btn" id="btnAudioMute" title="Mute or unmute sample dialogue" aria-label="Mute sample dialogue" aria-pressed="false">🔊</button>
                     </div>
                     <div style="font-size:10px; color:#64748b; font-weight:600;">Spacebar = Play/Pause</div>
                 </div>
@@ -1499,7 +1499,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                     <button class="da-cut" id="btnCutAction"><div class="da-cut-text"><span class="da-slice top">CUT SILENCE</span><span class="da-slice bottom">CUT SILENCE</span></div><div class="scissor-runner"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><g class="scissor-blade-top"><circle cx="6" cy="6" r="3" stroke="#ef4444" stroke-width="2.2"/><path d="M8.12 8.12L20 20" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/></g><g class="scissor-blade-bottom"><circle cx="6" cy="18" r="3" stroke="#ef4444" stroke-width="2.2"/><path d="M8.12 15.88L20 4" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></div></button>
                     <div class="da-subline" id="statusSubline"><i class="subline-dot" id="sublineDot"></i><span id="sublineText">Ready: Select a clip on timeline to cut</span></div>
                 </div>
-                <div class="da-demo-tools"><div class="da-demo-heading">DEMO CONTROLS · Not part of the plugin</div><button class="btn-reset-timeline" id="btnResetTimeline">↺ Reset Sequence (Cmd/Ctrl+Z)</button><button class="btn-reset-timeline" id="btnOriginalSequence" hidden>Open original sequence</button><div class="da-demo-note">Illustrative footage; audio and detection are simulated. <a href="https://www.pexels.com/video/a-man-sitting-in-front-of-table-with-microphones-while-talking-6878210/" target="_blank" rel="noopener">Stock preview: cottonbro studio / Pexels</a>.</div><label class="demo-load">Use your own preview footage<input type="file" id="demoMediaInput" accept="video/*"></label><div class="da-demo-note">Preview only; no media is uploaded or analyzed.</div></div>
+                <div class="da-demo-tools"><div class="da-demo-heading">DEMO CONTROLS · Not part of the plugin</div><button class="btn-reset-timeline" id="btnResetTimeline">↺ Reset Sequence (Cmd/Ctrl+Z)</button><button class="btn-reset-timeline" id="btnOriginalSequence" hidden>Open original sequence</button><div class="da-demo-note">Illustrative footage; spoken sample dialogue uses your browser’s English voice. Silence detection is simulated. <a href="https://www.pexels.com/video/a-man-sitting-in-front-of-table-with-microphones-while-talking-6878210/" target="_blank" rel="noopener">Stock preview: cottonbro studio / Pexels</a>.</div><label class="demo-load">Use your own preview footage<input type="file" id="demoMediaInput" accept="video/*"></label><div class="da-demo-note">Preview only; no media is uploaded or analyzed.</div><div class="da-demo-note" id="demoAudioNote" aria-live="polite">Press Play to hear the sample dialogue and silent pauses.</div></div>
             </div>
         </div>
     </div>
@@ -1547,9 +1547,9 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 duration: 24.0,
                 isCut: false,
                 subsegments: [
-                    { type: 'speech', duration: 8.5 },
+                    { type: 'speech', duration: 8.5, text: "Welcome back to the editing room. Today we are talking about a simple way to make your videos flow better." },
                     { type: 'silence', duration: 4.5 },
-                    { type: 'speech', duration: 11.0 }
+                    { type: 'speech', duration: 11.0, text: "When you edit a podcast or an interview, the little pauses between sentences can really slow down the entire conversation." }
                 ]
             },
             {
@@ -1561,9 +1561,9 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 duration: 25.0,
                 isCut: false,
                 subsegments: [
-                    { type: 'speech', duration: 9.0 },
+                    { type: 'speech', duration: 9.0, text: "The usual workflow is to listen to the recording, find every quiet section, and make a cut by hand." },
                     { type: 'silence', duration: 5.0 },
-                    { type: 'speech', duration: 11.0 }
+                    { type: 'speech', duration: 11.0, text: "That is fine for a short clip, but on a long episode you can spend a lot of time removing the same kinds of gaps." }
                 ]
             },
             {
@@ -1575,9 +1575,9 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 duration: 24.0,
                 isCut: false,
                 subsegments: [
-                    { type: 'speech', duration: 8.0 },
+                    { type: 'speech', duration: 8.0, text: "The tricky part is keeping the dialogue natural. You do not want to cut off the beginning of somebody's words." },
                     { type: 'silence', duration: 4.8 },
-                    { type: 'speech', duration: 11.2 }
+                    { type: 'speech', duration: 11.2, text: "A little padding makes the edit sound much smoother. It keeps the breathing room you need without leaving all that unnecessary silence." }
                 ]
             },
             {
@@ -1589,9 +1589,9 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 duration: 24.0,
                 isCut: false,
                 subsegments: [
-                    { type: 'speech', duration: 9.5 },
+                    { type: 'speech', duration: 9.5, text: "With DeadAir, you can select a clip or work across the timeline. You can also mark the gaps and review them first." },
                     { type: 'silence', duration: 5.5 },
-                    { type: 'speech', duration: 9.0 }
+                    { type: 'speech', duration: 9.0, text: "Once the pauses are removed, play the sequence again. You will hear a much tighter conversation without losing the important words." }
                 ]
             }
         ];
@@ -1698,40 +1698,54 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
 
         // --- 4. WEB AUDIO SYNTHESIZER ---
         let audioCtx = null;
-        let speechOsc = null;
-        let speechGain = null;
-
-        function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
+        // Speak the sample script, not an artificial oscillator. The stock video is illustrative.
+        const speechEngine=window.speechSynthesis;
+        let activeSpeechKey=null,activeUtterance=null,voiceList=[];
+        const audioNote=document.getElementById('demoAudioNote');
+        function loadVoices(){if(speechEngine)voiceList=speechEngine.getVoices()}
+        loadVoices();
+        if(speechEngine&&speechEngine.addEventListener)speechEngine.addEventListener('voiceschanged',loadVoices);
+        function initAudio(){
+            const Audio=window.AudioContext||window.webkitAudioContext;
+            try{if(!audioCtx&&Audio)audioCtx=new Audio();if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})}catch(e){}
         }
-
-        function playSynthSpeech(active) {
-            if (state.audioMuted || !state.isPlaying) {
-                if (speechGain && audioCtx) speechGain.gain.setValueAtTime(0, audioCtx.currentTime);
-                return;
+        function stopDialogue(){
+            if(speechEngine&&activeUtterance){activeUtterance.onend=null;activeUtterance.onerror=null;speechEngine.cancel()}
+            activeUtterance=null;activeSpeechKey=null;
+        }
+        function dialogueAt(t){
+            for(const clip of state.clips){
+                if(t<clip.start||t>=clip.start+clip.duration)continue;
+                let offset=0;
+                for(let i=0;i<clip.subsegments.length;i++){
+                    const seg=clip.subsegments[i],elapsed=t-clip.start-offset;
+                    if(elapsed>=0&&elapsed<seg.duration)return {seg,elapsed,key:clip.id+':'+i};
+                    offset+=seg.duration;
+                }
             }
-            if (!audioCtx) return;
-
-            if (!speechOsc) {
-                speechOsc = audioCtx.createOscillator();
-                speechGain = audioCtx.createGain();
-                speechOsc.type = 'triangle';
-                speechOsc.frequency.setValueAtTime(140, audioCtx.currentTime);
-                speechGain.gain.setValueAtTime(0, audioCtx.currentTime);
-                speechOsc.connect(speechGain);
-                speechGain.connect(audioCtx.destination);
-                speechOsc.start();
-            }
-
-            if (active) {
-                const now = audioCtx.currentTime;
-                speechOsc.frequency.setValueAtTime(130 + Math.sin(now * 8) * 25, now);
-                speechGain.gain.setTargetAtTime(0.04, now, 0.03);
-            } else {
-                speechGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.02);
-            }
+            return null;
+        }
+        function playSynthSpeech(active){
+            if(!active||state.audioMuted||!state.isPlaying){stopDialogue();return}
+            if(!speechEngine||typeof window.SpeechSynthesisUtterance!=='function'){audioNote.textContent='Spoken audio unavailable in this browser. Try Chrome, Edge or Safari.';return}
+            const part=dialogueAt(state.currentTime);
+            if(!part||!part.seg.text){stopDialogue();return}
+            if(activeSpeechKey===part.key)return;
+            stopDialogue();
+            activeSpeechKey=part.key;
+            const words=part.seg.text.split(/\s+/),remaining=part.seg.duration-part.elapsed;
+            if(remaining<.65)return;
+            const skip=Math.min(words.length-1,Math.floor(words.length*part.elapsed/part.seg.duration));
+            const utterance=new SpeechSynthesisUtterance(words.slice(skip).join(' '));
+            utterance.lang='en-US';
+            const voice=voiceList.find(v=>v.localService&&v.lang==='en-US'&&/Samantha|Aria|Google US English|Jenny/i.test(v.name))||voiceList.find(v=>v.localService&&v.lang==='en-US')||voiceList.find(v=>v.lang==='en-US');
+            if(voice)utterance.voice=voice;
+            utterance.rate=Math.max(.8,Math.min(1.35,(words.slice(skip).length*60/remaining)/155));
+            utterance.volume=1;
+            activeUtterance=utterance;
+            utterance.onend=()=>{if(activeUtterance===utterance)activeUtterance=null};
+            utterance.onerror=e=>{if(activeUtterance===utterance){activeUtterance=null;if(!['canceled','interrupted'].includes(e.error))audioNote.textContent='Voice playback unavailable: '+e.error+'. Try a browser with English text-to-speech.'}};
+            try{speechEngine.speak(utterance)}catch(e){audioNote.textContent='Voice playback could not start in this browser.'}
         }
 
         function playSnapSound() {
@@ -1976,7 +1990,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
 
             state.currentTime += delta;
             if (state.currentTime >= sequenceEnd()) {
-                state.currentTime = 0;
+                stopDialogue();state.currentTime = 0;
             }
 
             const pct = (state.currentTime / BASE_SEQUENCE_DURATION) * 100;
@@ -2002,8 +2016,8 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             if (isSpeaking) {
                 speakingRing.classList.add('active');
                 videoStatusSub.className = 'video-status-subtitle';
-                videoStatusText.innerText = 'Active Dialogue';
-                const level = 0.45 + Math.sin(timestamp * 0.02) * 0.35;
+                videoStatusText.innerText = state.audioMuted?'Dialogue (muted)':'Active Dialogue';
+                const level = state.audioMuted?0:0.45 + Math.sin(timestamp * 0.02) * 0.35;
                 updateVUMeter(level);
                 playSynthSpeech(true);
             } else {
@@ -2021,6 +2035,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             initAudio();
             state.isPlaying = !state.isPlaying;
             if (state.isPlaying) {
+                playSynthSpeech(dialogueAt(state.currentTime)?.seg.type==='speech');
                 btnPlayPause.innerText = 'PAUSE';
                 btnPlayPause.style.background = '#dc2626';
                 lastTimestamp = 0;
@@ -2078,6 +2093,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
         });
         // --- 10. RESTART / RESET FUNCTIONALITY ---
         function restartWholeTimeline() {
+            if(state.isPlaying)togglePlayPause();stopDialogue();
             operationId++;lockPanel(false);originalSequence=null;originalSequenceButton.hidden=true;
             state.clips = JSON.parse(JSON.stringify(INITIAL_CLIPS));
             state.showDetectedSilence = false;
@@ -2108,21 +2124,24 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             const rect = timelineRuler.getBoundingClientRect();
             const clickX = e.clientX - rect.left;
             const pct = Math.max(0, Math.min(1, clickX / rect.width));
-            state.currentTime = pct * BASE_SEQUENCE_DURATION;
+            stopDialogue();
+            state.currentTime = Math.min(sequenceEnd(),pct * BASE_SEQUENCE_DURATION);
             refreshTransport();
         });
 
         // Transport Controls
         btnPlayPause.addEventListener('click', togglePlayPause);
-        btnGoStart.addEventListener('click', () => { state.currentTime = 0; refreshTransport(); });
-        btnStepBack.addEventListener('click', () => { state.currentTime = Math.max(0, state.currentTime - 1); refreshTransport(); });
-        btnStepForward.addEventListener('click', () => { state.currentTime = Math.min(sequenceEnd(), state.currentTime + 1); refreshTransport(); });
+        btnGoStart.addEventListener('click', () => { stopDialogue(); state.currentTime = 0; refreshTransport(); });
+        btnStepBack.addEventListener('click', () => { stopDialogue(); state.currentTime = Math.max(0, state.currentTime - 1); refreshTransport(); });
+        btnStepForward.addEventListener('click', () => { stopDialogue(); state.currentTime = Math.min(sequenceEnd(), state.currentTime + 1); refreshTransport(); });
 
         // Audio Mute toggle
         btnAudioMute.addEventListener('click', () => {
             state.audioMuted = !state.audioMuted;
             btnAudioMute.innerText = state.audioMuted ? '🔇' : '🔊';
-            if (state.audioMuted) playSynthSpeech(false);
+            btnAudioMute.setAttribute('aria-pressed',String(state.audioMuted));
+            btnAudioMute.setAttribute('aria-label',state.audioMuted?'Unmute sample dialogue':'Mute sample dialogue');
+            if(state.audioMuted)stopDialogue();else if(state.isPlaying)playSynthSpeech(dialogueAt(state.currentTime)?.seg.type==='speech');
         });
 
         // Keyboard Shortcuts
