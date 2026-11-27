@@ -1499,7 +1499,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                     <button class="da-cut" id="btnCutAction"><div class="da-cut-text"><span class="da-slice top">CUT SILENCE</span><span class="da-slice bottom">CUT SILENCE</span></div><div class="scissor-runner"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><g class="scissor-blade-top"><circle cx="6" cy="6" r="3" stroke="#ef4444" stroke-width="2.2"/><path d="M8.12 8.12L20 20" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/></g><g class="scissor-blade-bottom"><circle cx="6" cy="18" r="3" stroke="#ef4444" stroke-width="2.2"/><path d="M8.12 15.88L20 4" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></div></button>
                     <div class="da-subline" id="statusSubline"><i class="subline-dot" id="sublineDot"></i><span id="sublineText">Ready: Select a clip on timeline to cut</span></div>
                 </div>
-                <div class="da-demo-tools"><div class="da-demo-heading">DEMO CONTROLS · Not part of the plugin</div><button class="btn-reset-timeline" id="btnResetTimeline">↺ Reset Sequence (Cmd/Ctrl+Z)</button><button class="btn-reset-timeline" id="btnOriginalSequence" hidden>Open original sequence</button><div class="da-demo-note">Original interview audio. Demo pauses are inserted for illustration; detection is simulated. <a href="https://commons.wikimedia.org/wiki/File:David_Korten,_The_Green_Interview.webm" target="_blank" rel="noopener">David Korten, The Green Interview</a> · The Green Interview · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. Playback shortened and demonstration pauses added.</div><label class="demo-load">Use your own preview footage<input type="file" id="demoMediaInput" accept="video/*"></label><div class="da-demo-note">Local preview with its own audio; no media is uploaded or analyzed.</div><div class="da-demo-note" id="demoAudioNote" aria-live="polite">Press Play to hear the original recording. The speaker button toggles audio.</div></div>
+                <div class="da-demo-tools"><div class="da-demo-heading">DEMO CONTROLS · Not part of the plugin</div><button class="btn-reset-timeline" id="btnResetTimeline">↺ Reset Sequence (Cmd/Ctrl+Z)</button><button class="btn-reset-timeline" id="btnOriginalSequence" hidden>Open original sequence</button><div class="da-demo-note">Original interview audio with its natural pauses. Silence detection runs locally in your browser. <a href="https://commons.wikimedia.org/wiki/File:David_Korten,_The_Green_Interview.webm" target="_blank" rel="noopener">David Korten, The Green Interview</a> · The Green Interview · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. Preview limited to the first 105 seconds; silence edits are applied during playback.</div><label class="demo-load">Use your own video<input type="file" id="demoMediaInput" accept="video/*"></label><div class="da-demo-note">Local video with its original audio; analysis runs in your browser, without uploading it.</div><div class="da-demo-note" id="demoAudioNote" aria-live="polite">Loading and analyzing the original recording…</div></div>
             </div>
         </div>
     </div>
@@ -1535,66 +1535,12 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
     <script>
         // --- 1. MULTI-CLIP DATA MODEL (4 DISTINCT CLIPS) ---
         // Each clip has explicit start time and duration on the timeline
-        const BASE_SEQUENCE_DURATION = 105; // 105s master timeline scale
+        let BASE_SEQUENCE_DURATION = 105; // display up to 105 seconds of actual source media
 
-        const INITIAL_CLIPS = [
-            {
-                id: 1,
-                name: 'Clip_01_Intro',
-                videoName: 'Cam_A_Intro.mp4',
-                audioName: '🎙️ Voice_01.wav',
-                start: 0,
-                duration: 24.0,
-                isCut: false,
-                subsegments: [
-                    { type: 'speech', duration: 8.5 },
-                    { type: 'silence', duration: 4.5 },
-                    { type: 'speech', duration: 11.0 }
-                ]
-            },
-            {
-                id: 2,
-                name: 'Clip_02_Workflow',
-                videoName: 'Cam_A_Workflow.mp4',
-                audioName: '🎙️ Voice_02.wav',
-                start: 26.0,
-                duration: 25.0,
-                isCut: false,
-                subsegments: [
-                    { type: 'speech', duration: 9.0 },
-                    { type: 'silence', duration: 5.0 },
-                    { type: 'speech', duration: 11.0 }
-                ]
-            },
-            {
-                id: 3,
-                name: 'Clip_03_ManualPain',
-                videoName: 'Cam_A_ManualPain.mp4',
-                audioName: '🎙️ Voice_03.wav',
-                start: 53.0,
-                duration: 24.0,
-                isCut: false,
-                subsegments: [
-                    { type: 'speech', duration: 8.0 },
-                    { type: 'silence', duration: 4.8 },
-                    { type: 'speech', duration: 11.2 }
-                ]
-            },
-            {
-                id: 4,
-                name: 'Clip_04_DeadAirFix',
-                videoName: 'Cam_A_DeadAirFix.mp4',
-                audioName: '🎙️ Voice_04.wav',
-                start: 79.0,
-                duration: 24.0,
-                isCut: false,
-                subsegments: [
-                    { type: 'speech', duration: 9.5 },
-                    { type: 'silence', duration: 5.5 },
-                    { type: 'speech', duration: 9.0 }
-                ]
-            }
-        ];
+        let INITIAL_CLIPS = [];
+        let sourceLevels = null, sourceDuration = 0, analysisReady = false;
+        const LEVEL_STEP = 0.02;
+        const SAMPLE_LIMIT = 105;
 
         let state = {
             mode: 'clip', // Default to 'clip' mode so clicking clips immediately targets them
@@ -1700,35 +1646,115 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
         const audioNote=document.getElementById('demoAudioNote');
         function initAudio(){}
         function stopDialogue(){demoVideo.pause()}
-        let sourceCursor=0;
-        for(const clip of INITIAL_CLIPS){
-            for(const segment of clip.subsegments){
-                segment.sourceStart=sourceCursor;
-                if(segment.type==='speech')sourceCursor+=segment.duration;
-            }
-        }
-        state.clips=JSON.parse(JSON.stringify(INITIAL_CLIPS));
+        // Every retained segment refers to its original source timestamp.
         function mediaPosition(t){
             for(const clip of state.clips){
                 if(t<clip.start||t>=clip.start+clip.duration)continue;
                 let offset=0;
                 for(const seg of clip.subsegments){
                     const elapsed=t-clip.start-offset;
-                    if(elapsed>=0&&elapsed<seg.duration)return {time:seg.sourceStart+(seg.type==='speech'?elapsed:0),active:seg.type==='speech'};
+                    if(elapsed>=0&&elapsed<seg.duration)return {time:seg.sourceStart+elapsed,active:true,quiet:seg.type==='silence',level:levelAt(seg.sourceStart+elapsed)};
                     offset+=seg.duration;
                 }
             }
             const previous=state.clips.filter(c=>c.start+c.duration<=t).pop();
-            if(previous){const seg=previous.subsegments[previous.subsegments.length-1];return {time:seg.sourceStart+(seg.type==='speech'?seg.duration:0),active:false}}
-            return {time:0,active:false};
+            if(previous){const seg=previous.subsegments[previous.subsegments.length-1];return {time:seg.sourceStart+seg.duration,active:false,quiet:true,level:0}}
+            return {time:0,active:false,quiet:true,level:0};
+        }
+        function levelAt(t){
+            if(!sourceLevels)return 0;
+            return sourceLevels[Math.max(0,Math.min(sourceLevels.length-1,Math.floor(t/LEVEL_STEP)))]||0;
+        }
+        // Classify contiguous retained source intervals using measured RMS,
+        // not generated pauses. Padding pieces are retained and not recut.
+        function classifyInterval(start,duration){
+            const end=start+duration,threshold=Math.pow(10,state.threshold/20),out=[];
+            let at=start;
+            while(at<end-1e-7){
+                const frame=Math.floor((at+1e-8)/LEVEL_STEP);
+                const next=Math.min(end,Math.max(at+1e-7,(frame+1)*LEVEL_STEP));
+                const type=levelAt(at+1e-8)<=threshold?'silence':'speech';
+                const last=out[out.length-1];
+                if(last&&last.type===type)last.duration+=next-at;
+                else out.push({type,duration:next-at,sourceStart:at});
+                at=next;
+            }
+            return out;
+        }
+        function classifyClip(clip){
+            const ranges=[];
+            for(const seg of clip.subsegments){
+                const last=ranges[ranges.length-1];
+                if(!seg.cleaned&&last&&!last.cleaned&&Math.abs(last.sourceStart+last.duration-seg.sourceStart)<1e-5)last.duration+=seg.duration;
+                else ranges.push({...seg});
+            }
+            return {...clip,subsegments:ranges.flatMap(seg=>seg.cleaned?[seg]:classifyInterval(seg.sourceStart,seg.duration))};
+        }
+        function makeSourceClips(duration){
+            // One uninterrupted source in the timeline, divided into adjacent
+            // clips so Selected, Timeline and Backup modes can be demonstrated.
+            const boundaries=[0];
+            for(let i=1;i<4;i++){
+                const nominal=duration*i/4,lo=Math.max(boundaries.at(-1)+.2,nominal-1),hi=Math.min(duration-.2,nominal+1);
+                let best=nominal,peak=-1;
+                for(let t=lo;t<hi;t+=LEVEL_STEP){const level=levelAt(t);if(level>peak){peak=level;best=t}}
+                if(best>boundaries.at(-1)+.05&&best<duration-.05)boundaries.push(best);
+            }
+            boundaries.push(duration);
+            return boundaries.slice(0,-1).map((start,i)=>{
+                const length=boundaries[i+1]-start;
+                return classifyClip({id:i+1,name:'Clip_0'+(i+1)+'_Interview',videoName:'Interview_0'+(i+1)+'.webm',audioName:'Interview_0'+(i+1)+'.wav',start,duration:length,isCut:false,subsegments:[{type:'speech',sourceStart:start,duration:length}]});
+            });
+        }
+        let analysisGeneration=0;
+        async function analyzeMedia(file){
+            const generation=++analysisGeneration;
+            if(state.isPlaying)togglePlayPause();
+            operationId++;analysisReady=false;sourceLevels=null;
+            INITIAL_CLIPS=[];state.clips=[];state.currentTime=0;state.selectedClipId=1;state.isMarked=false;state.showDetectedSilence=false;
+            originalSequence=null;originalSequenceButton.hidden=true;backupToast.style.display='none';
+            lockPanel(true);renderClips();audioNote.textContent='Analyzing the actual recording…';
+            sublineText.textContent='Reading source audio…';
+            let ctx;
+            try{
+                const Audio=window.AudioContext||window.webkitAudioContext;
+                if(!Audio)throw Error('Web Audio is unavailable');
+                let bytes;
+                if(file){if(file.size>100*1024*1024)throw Error('Please choose a video under 100 MB');bytes=await file.arrayBuffer()}
+                else {const response=await fetch(demoVideo.currentSrc||demoVideo.src,{mode:'cors'});if(!response.ok)throw Error('Could not fetch the interview');bytes=await response.arrayBuffer()}
+                if(generation!==analysisGeneration)return;
+                ctx=new Audio();
+                const decoded=await ctx.decodeAudioData(bytes);
+                if(generation!==analysisGeneration)return;
+                sourceDuration=Math.min(SAMPLE_LIMIT,decoded.duration);
+                if(!(sourceDuration>.1))throw Error('No usable audio track');
+                const rate=decoded.sampleRate,channels=Array.from({length:decoded.numberOfChannels},(_,i)=>decoded.getChannelData(i));
+                const frames=Math.ceil(sourceDuration/LEVEL_STEP),levels=new Float32Array(frames);
+                for(let i=0;i<frames;i++){
+                    const from=Math.floor(i*LEVEL_STEP*rate),to=Math.min(decoded.length,Math.floor((i+1)*LEVEL_STEP*rate));
+                    let max=0;
+                    for(const channel of channels){let sum=0;for(let j=from;j<to;j++)sum+=channel[j]*channel[j];max=Math.max(max,Math.sqrt(sum/Math.max(1,to-from)))}
+                    levels[i]=max;
+                }
+                sourceLevels=levels;BASE_SEQUENCE_DURATION=sourceDuration;
+                INITIAL_CLIPS=makeSourceClips(sourceDuration);
+                state.clips=JSON.parse(JSON.stringify(INITIAL_CLIPS));
+                analysisReady=true;lockPanel(false);updateMetrics();renderClips();
+                audioNote.textContent='Original audio analyzed. Natural pauses only. Preview: first '+Math.round(sourceDuration)+' seconds.';
+            }catch(error){
+                if(generation!==analysisGeneration)return;
+                analysisReady=false;lockPanel(true);
+                sublineText.textContent='Audio analysis unavailable';
+                audioNote.textContent='Could not decode this recording. Choose a local MP4/WebM with audio or try Chrome. '+error.message;
+            }finally{if(ctx)ctx.close().catch(()=>{})}
         }
 
         const demoVideo=document.getElementById('demoVideo');
         const mediaInput=document.getElementById('demoMediaInput');
         let previewObjectURL=null;
         demoVideo.addEventListener('error',()=>{audioNote.textContent='Sample video could not load. Use your own video with recorded audio below.';});
-        demoVideo.addEventListener('loadeddata',()=>{audioNote.textContent='Original video audio ready. Press Play.';refreshTransport()});
-        mediaInput.addEventListener('change',()=>{const file=mediaInput.files[0];if(!file)return;if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);previewObjectURL=URL.createObjectURL(file);demoVideo.src=previewObjectURL;demoVideo.load()});
+        demoVideo.addEventListener('loadeddata',()=>refreshTransport());
+        mediaInput.addEventListener('change',()=>{const file=mediaInput.files[0];if(!file)return;if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);previewObjectURL=URL.createObjectURL(file);demoVideo.src=previewObjectURL;demoVideo.load();analyzeMedia(file)});
         function sequenceEnd(){return Math.max(0,...state.clips.map(c=>c.start+c.duration))}
         function refreshTransport(){
             const rect=timelineRuler.getBoundingClientRect(),panel=timelineRuler.parentElement.getBoundingClientRect();
@@ -1737,10 +1763,10 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             timecodeDisplay.textContent=formatTimecode(t);
             demoVideo.muted=state.audioMuted;
             if(demoVideo.readyState>=1&&Number.isFinite(demoVideo.duration)&&demoVideo.duration>0){
-                const pos=mediaPosition(t),desired=Math.max(0,Math.min(demoVideo.duration-.05,pos.time%demoVideo.duration));
+                const pos=mediaPosition(t),desired=Math.max(0,Math.min(demoVideo.duration-.05,pos.time));
                 const shouldPlay=state.isPlaying&&pos.active;
                 if(!shouldPlay)demoVideo.pause();
-                if(!demoVideo.seeking&&Math.abs(demoVideo.currentTime-desired)>(shouldPlay ? .35 : .04))demoVideo.currentTime=desired;
+                if(!demoVideo.seeking&&Math.abs(demoVideo.currentTime-desired)>(shouldPlay ? .12 : .04))demoVideo.currentTime=desired;
                 if(shouldPlay&&demoVideo.paused&&!demoVideo.seeking)demoVideo.play().catch(()=>{audioNote.textContent='Playback blocked. Click Play again or load a local video.'});
             }
         }
@@ -1755,7 +1781,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
 
         function renderRuler() {
             timelineRuler.innerHTML = '';
-            const step = 10;
+            const step = BASE_SEQUENCE_DURATION<=20?2:BASE_SEQUENCE_DURATION<=60?5:10;
             for (let t = 0; t <= BASE_SEQUENCE_DURATION; t += step) {
                 const pct = (t / BASE_SEQUENCE_DURATION) * 100;
                 if (pct > 100) break;
@@ -1847,7 +1873,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 // Silence gap overlays:
                 // In Selected Clip mode: ONLY show on target clip!
                 const isTargetClip = (state.mode !== 'clip') || (state.mode === 'clip' && clip.id === state.selectedClipId);
-                if (state.showDetectedSilence && isTargetClip && !clip.isCut) {
+                if (state.showDetectedSilence && isTargetClip) {
                     let subOffset = 0;
                     clip.subsegments.forEach((seg) => {
                         if (eligibleSilence(seg)) {
@@ -1887,34 +1913,23 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             const mid = h / 2;
             if (clip.duration <= 0) return;
 
-            let subOffset = 0;
-            clip.subsegments.forEach(seg => {
-                const startX = (subOffset / clip.duration) * w;
-                const endX = ((subOffset + seg.duration) / clip.duration) * w;
-
-                if (seg.type === 'speech') {
-                    // Draw speech wave peaks
-                    ctx.fillStyle = '#b8cfc6';
-                    for (let x = startX; x < endX; x += 3) {
-                        const seed = Math.sin(x * 0.12) * Math.cos(x * 0.28) + 0.35;
-                        const amplitude = Math.max(2, Math.abs(seed) * (h * 0.42));
-                        ctx.fillRect(x, mid - amplitude, 1.8, amplitude * 2);
-                    }
-                } else if (seg.type === 'silence') {
-                    // Draw flat silence line with subtle amber tint
-                    ctx.fillStyle = '#0d9488';
-                    ctx.fillRect(startX, mid - 1, endX - startX, 2);
-
+            let offset=0;
+            for(const seg of clip.subsegments){
+                const from=Math.floor(offset/clip.duration*w),to=Math.ceil((offset+seg.duration)/clip.duration*w);
+                for(let x=from;x<to;x++){
+                    const t=seg.sourceStart+Math.max(0,Math.min(seg.duration,(x/w)*clip.duration-offset));
+                    const amplitude=Math.max(.5,Math.min(h*.46,Math.sqrt(levelAt(t))*h*.55));
+                    ctx.fillRect(x,mid-amplitude,1,amplitude*2);
                 }
-                subOffset += seg.duration;
-            });
+                offset+=seg.duration;
+            }
         }
 
         function setCutLabel(label, cls='') {
             btnCutAction.className='da-cut'+(cls?' '+cls:'');
             btnCutAction.querySelectorAll('.da-slice').forEach(el=>el.textContent=label);
         }
-        function eligibleSilence(seg){return seg.type==='silence' && -60<=state.threshold && seg.duration>=state.minSilence && seg.duration>2*state.padding && !seg.cleaned}
+        function eligibleSilence(seg){return analysisReady && seg.type==='silence' && seg.duration>=state.minSilence && seg.duration>2*state.padding && !seg.cleaned}
         function removable(seg){return eligibleSilence(seg)?Math.max(0,seg.duration-2*state.padding):0}
         function targetClips(){return state.mode==='clip'?state.clips.filter(c=>c.id===state.selectedClipId):state.clips}
         function setMode(mode){
@@ -1944,12 +1959,12 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             if (!state.isPlaying) return;
 
             if (!lastTimestamp) lastTimestamp = timestamp;
-            const delta = (timestamp - lastTimestamp) / 1000;
+            const delta = demoVideo.seeking||demoVideo.readyState<2?0:Math.min(.1,(timestamp-lastTimestamp)/1000);
             lastTimestamp = timestamp;
 
             state.currentTime += delta;
             if (state.currentTime >= sequenceEnd()) {
-                stopDialogue();state.currentTime = 0;
+                state.currentTime=sequenceEnd();togglePlayPause();refreshTransport();return;
             }
 
             const pct = (state.currentTime / BASE_SEQUENCE_DURATION) * 100;
@@ -1975,14 +1990,14 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             if (isSpeaking) {
                 speakingRing.classList.add('active');
                 videoStatusSub.className = 'video-status-subtitle';
-                videoStatusText.innerText = state.audioMuted?'Source audio (muted)':'Source audio';
-                const level = state.audioMuted||demoVideo.paused?0:0.45 + Math.sin(timestamp * 0.02) * 0.35;
+                videoStatusText.innerText = state.audioMuted?'Source audio (muted)':'Original speech';
+                const level = state.audioMuted||demoVideo.paused?0:Math.min(1,Math.sqrt(mediaPosition(state.currentTime).level)*1.6);
                 updateVUMeter(level);
                 
             } else {
                 speakingRing.classList.remove('active');
                 videoStatusSub.className = 'video-status-subtitle deadair';
-                videoStatusText.innerText = 'Demo silent pause';
+                videoStatusText.innerText = 'Natural quiet pause';
                 updateVUMeter(0.02);
                 
             }
@@ -1991,6 +2006,8 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
         }
 
         function togglePlayPause() {
+            if(!analysisReady&&!state.isPlaying)return;
+            if(!state.isPlaying&&state.currentTime>=sequenceEnd())state.currentTime=0;
             initAudio();
             state.isPlaying = !state.isPlaying;
             if (state.isPlaying) {
@@ -2009,15 +2026,15 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             }
         }
 
-        // Browser-only simulation: the sample gaps have a fixed -60 dB level.
+        // Browser-side measured audio; reclassify at the chosen threshold.
         tabSelectedClip.addEventListener('click',()=>setMode('clip'));tabWholeTimeline.addEventListener('click',()=>setMode('timeline'));tabBackup.addEventListener('click',()=>setMode('backup'));
         chkReviewMode.addEventListener('change',e=>{state.isReviewMode=e.target.checked;state.isMarked=false;state.showDetectedSilence=false;updateMetrics();renderClips()});
-        [[sliderThreshold,'threshold',-100,0],[sliderMinSilence,'minSilence',.1,Infinity],[sliderPadding,'padding',0,Infinity]].forEach(([el,key,min,max])=>el.addEventListener('input',()=>{if(el.value==='')return;state[key]=Math.min(max,Math.max(min,Number(el.value)));state.isMarked=false;state.showDetectedSilence=false;updateMetrics();renderClips()}));
+        [[sliderThreshold,'threshold',-100,0],[sliderMinSilence,'minSilence',.1,Infinity],[sliderPadding,'padding',0,Infinity]].forEach(([el,key,min,max])=>el.addEventListener('input',()=>{if(el.value==='')return;state[key]=Math.min(max,Math.max(min,Number(el.value)));if(key==='threshold'&&analysisReady){state.clips=state.clips.map(classifyClip);INITIAL_CLIPS=INITIAL_CLIPS.map(classifyClip)}state.isMarked=false;state.showDetectedSilence=false;updateMetrics();renderClips()}));
         let originalSequence=null, operationId=0;
         originalSequenceButton.addEventListener('click',()=>{if(!originalSequence||btnCutAction.disabled)return;state.clips=originalSequence;originalSequence=null;originalSequenceButton.hidden=true;backupToast.style.display='none';state.currentTime=0;setMode('timeline')});
-        function lockPanel(locked){btnCutAction.disabled=locked;[tabSelectedClip,tabWholeTimeline,tabBackup,sliderThreshold,sliderMinSilence,sliderPadding].forEach(x=>x.disabled=locked);chkReviewMode.disabled=locked||state.mode==='backup'}
+        function lockPanel(locked){locked=locked||!analysisReady;btnCutAction.disabled=locked;[tabSelectedClip,tabWholeTimeline,tabBackup,sliderThreshold,sliderMinSilence,sliderPadding].forEach(x=>x.disabled=locked);chkReviewMode.disabled=locked||state.mode==='backup'}
         btnCutAction.addEventListener('click',()=>{
-            if(btnCutAction.disabled)return;
+            if(btnCutAction.disabled||!analysisReady)return;
             initAudio();
             const targets=targetClips(),count=targets.reduce((n,c)=>n+c.subsegments.filter(eligibleSilence).length,0);
             if(!count){sublineText.textContent='No matching silence gaps found';return}
@@ -2037,7 +2054,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 const ids=new Set(targets.map(c=>c.id));
                 state.clips=state.clips.map(c=>{
                     let durationRemoved=0;
-                    const parts=ids.has(c.id)?c.subsegments.flatMap(seg=>{const d=removable(seg);if(!d)return [seg];durationRemoved+=d;return state.padding>0?[{...seg,duration:2*state.padding,cleaned:true}]:[]}):c.subsegments;
+                    const parts=ids.has(c.id)?c.subsegments.flatMap(seg=>{const d=removable(seg);if(!d)return [seg];durationRemoved+=d;return state.padding>0?[{...seg,duration:state.padding,cleaned:true},{...seg,sourceStart:seg.sourceStart+seg.duration-state.padding,duration:state.padding,cleaned:true}]:[]}):c.subsegments;
                     const start=state.mode==='clip'?c.start:c.start-shift;shift+=durationRemoved;removed+=durationRemoved;
                     return {...c,start,duration:c.duration-durationRemoved,subsegments:parts,isCut:c.isCut||durationRemoved>0};
                 });
@@ -2118,6 +2135,8 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
         // Initial Clean Render & Metrics
         renderClips();
         updateMetrics();
+        lockPanel(true);
+        analyzeMedia();
     </script>
 </body>
 </html>
