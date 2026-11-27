@@ -1275,6 +1275,36 @@
             .pr-plugin-dock { grid-column: 1 / 2; grid-row: 2 / 3; }
             .pr-timeline-panel { grid-column: 1 / 2; grid-row: 3 / 4; height: 350px; }
         }
+
+/* DeadAir v1.0 reference panel, isolated from the Premiere simulator */
+body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
+.pr-window-wrapper{margin:0;border-radius:0;box-shadow:none;border:0;min-height:0}
+.cta-header-bar{background:#202024;border-bottom:1px solid #393939;padding:6px 12px;flex-shrink:0}.cta-buy-btn{box-shadow:none;border-radius:4px;background:#2563eb}
+.pr-titlebar,.pr-workspaces-bar{flex-shrink:0}
+.pr-workspace-grid{grid-template-columns:minmax(180px,.85fr) minmax(240px,1.6fr) 280px;grid-template-rows:minmax(185px,1fr) minmax(240px,1.1fr);min-height:0;overflow:auto;gap:3px;padding:3px}
+.pr-program-monitor{grid-column:2;grid-row:1;min-height:0}.pr-timeline-panel{grid-column:2;grid-row:2;min-height:0}
+.pr-plugin-dock{grid-column:3;grid-row:1/3;background:#121214;box-shadow:none;border-radius:2px}
+.pr-source-panel,.pr-project-panel{background:#181818;border:1px solid #303030;min-height:0;display:flex;flex-direction:column;overflow:hidden}.pr-source-panel{grid-column:1;grid-row:1}.pr-project-panel{grid-column:1;grid-row:2}
+.native-preview{flex:1;background:#080808;display:grid;place-items:center;color:#777;font-size:12px}.native-preview-inner{width:88%;aspect-ratio:16/9;background:#111;border:1px solid #222;display:grid;place-items:center}
+.native-bin{padding:8px;overflow:auto;font-size:11px;color:#c3c3c3;line-height:2.2}.native-bin div{border-bottom:1px solid #292929;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.native-bin .bin-seq{color:#b6a5e7}
+.ws-tab.active{background:transparent;border-bottom:2px solid #a8a8a8;border-radius:0}
+.simulated-video-screen{border-radius:0;box-shadow:none;width:min(88%,380px);height:auto;aspect-ratio:16/9;background:#141414;border:1px solid #292929}
+.timeline-playhead-line,.playhead-handle{background:#4e9aff}.timecode-display{background:transparent;border:0;color:#77b7ff;box-shadow:none}
+.transport-btn,.transport-btn.btn-play{background:transparent!important;border:0;color:#bdbdbd;border-radius:0;font-weight:500}
+.clip-v1{background:#556f8e!important;border-color:#7290af!important;border-radius:1px!important}.clip-a1{background:#47665b!important;border-color:#779486!important;border-radius:1px!important}.timeline-clip.selected{outline:1px solid #d5d5d5!important}
+.da-panel{width:100%;max-width:270px;margin:0 auto;padding:12px 10px;display:flex;flex-direction:column;gap:10px;color:#f8fafc}
+.da-brand{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 6px;border-bottom:1px solid rgba(255,255,255,.07)}
+.da-identity{display:flex;align-items:center;gap:8px}.da-logo{display:flex;align-items:center;justify-content:center;width:26px;height:26px;background:#17171c;border:1px solid #2e2e38;border-radius:6px;box-shadow:0 0 12px rgba(16,185,129,.18)}
+.da-titles{display:flex;flex-direction:column;line-height:1.1}.da-name{font-size:13px;font-weight:800;letter-spacing:1.5px;color:#f8fafc}.da-studio{font-size:8px;font-weight:700;letter-spacing:1.1px;color:#64748b;margin-top:1px}
+.da-status{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.03);padding:3px 7px;border-radius:12px;border:1px solid rgba(255,255,255,.06);font-size:9px;font-weight:600;color:#94a3b8;letter-spacing:.5px}.da-status i{width:6px;height:6px;background:#10b981;border-radius:50%;box-shadow:0 0 6px #10b981}
+.da-tabs{display:flex;background:#141416;border:1px solid #2e2e36;border-radius:8px;padding:3px;gap:3px}.da-tab{flex:1;padding:6px 0;background:transparent;border:none;color:#94a3b8;font-size:11px;font-weight:600;border-radius:6px;cursor:pointer}.da-tab:hover{color:#f8fafc;background:rgba(255,255,255,.05)}.da-tab.active{background:#2563eb;color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.35)}
+.da-review{position:relative;background:#18181b;border:1px solid #2e2e34;border-radius:7px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}.da-review-left{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:#94a3b8;letter-spacing:.3px}.da-switch{position:relative;width:26px;height:15px;background:#27272a;border-radius:10px;border:1px solid #3f3f46}.da-switch input{position:absolute;opacity:0;inset:0;cursor:pointer}.da-switch i{position:absolute;top:2px;left:2px;width:9px;height:9px;background:#a1a1aa;border-radius:50%;transition:all .22s;pointer-events:none}.da-review-badge{font-size:9px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.05);color:#71717a;border:1px solid rgba(255,255,255,.08);white-space:nowrap}.da-review.active{border-color:rgba(245,158,11,.7);background:rgba(245,158,11,.09);box-shadow:0 0 12px rgba(245,158,11,.2)}.da-review.active .da-switch{background:#f59e0b;border-color:#fbbf24}.da-review.active .da-switch i{left:13px;background:#fff}.da-review.active .da-review-left{color:#fde68a}.da-review.active .da-review-badge{background:rgba(245,158,11,.22);color:#f59e0b;border-color:rgba(245,158,11,.55)}.da-review.disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+.da-settings{background:#1a1a1e;border:1px solid #2e2e36;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.da-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#94a3b8;font-weight:500}.da-number{display:flex;align-items:center;background:#161618;border:1px solid #444;border-radius:5px;padding:2px 6px;gap:4px}.da-number:focus-within{border-color:#2563eb}.da-number input{background:transparent;border:0;color:#fff;font-size:12px;font-weight:600;width:42px;text-align:right;outline:0;appearance:textfield;-moz-appearance:textfield;user-select:text;-webkit-user-select:text}.da-number input::-webkit-inner-spin-button,.da-number input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.da-number span{font-size:10px;color:#71717a;font-weight:600;min-width:14px}
+.da-cut{position:relative;width:100%;height:42px;background:#18181b;border:1px solid #3f3f46;border-radius:8px;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .15s,border-color .2s,box-shadow .2s}.da-cut:hover:not(:disabled){border-color:#60a5fa;box-shadow:0 4px 16px rgba(96,165,250,.25);transform:translateY(-1px)}.da-cut:disabled{cursor:not-allowed;opacity:.95}.da-cut-text{position:relative;z-index:2;width:100%;height:100%;display:flex;align-items:center;justify-content:center}.da-slice{position:absolute;font-size:12px;font-weight:800;letter-spacing:1.2px;color:#fff;white-space:nowrap}.da-slice.top{clip-path:polygon(0 0,100% 0,100% 51%,0 51%)}.da-slice.bottom{clip-path:polygon(0 49%,100% 49%,100% 100%,0 100%)}.da-cut.slicing .top{animation:daTop .4s .38s forwards}.da-cut.slicing .bottom{animation:daBottom .4s .38s forwards}@keyframes daTop{to{transform:translate(-3px,-4px) rotate(-1.5deg)}}@keyframes daBottom{to{transform:translate(3px,4px) rotate(1.5deg)}}.scissor-runner{position:absolute;top:50%;left:4px;transform:translateY(-50%);z-index:10;pointer-events:none;opacity:0;filter:drop-shadow(0 0 8px #ef4444)}.da-cut.slicing .scissor-runner{animation:daDash .95s cubic-bezier(.25,0,.2,1) forwards}@keyframes daDash{0%{left:4px;opacity:1}85%{opacity:1}100%{left:calc(100% - 28px);opacity:0}}.scissor-blade-top,.scissor-blade-bottom{transform-origin:12px 12px}.scissor-blade-top{animation:daSnipT .14s infinite alternate}.scissor-blade-bottom{animation:daSnipB .14s infinite alternate}@keyframes daSnipT{to{transform:rotate(-22deg)}}@keyframes daSnipB{to{transform:rotate(22deg)}}.da-cut.success{background:linear-gradient(135deg,#065f46,#059669,#10b981);border-color:#34d399;box-shadow:0 0 24px rgba(16,185,129,.75)}.da-cut.ready-to-delete{border-color:#f59e0b;background:linear-gradient(180deg,#251a0c,#161109);box-shadow:0 0 16px rgba(245,158,11,.45)}
+.da-subline{margin-top:8px;background:rgba(22,22,28,.7);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:6px 10px;display:flex;align-items:center;gap:7px;min-height:24px}.da-subline .subline-dot{width:6px;height:6px;border-radius:50%;background:#10b981;flex-shrink:0;box-shadow:0 0 6px #10b981}.da-subline .subline-dot.busy{background:#38bdf8}.da-subline span{font-size:10px;font-weight:500;color:#94a3b8;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.da-demo-tools{padding:10px;margin-top:auto;border-top:1px solid #292929;display:flex;flex-direction:column;gap:6px}.da-demo-heading{font-size:9px;color:#81818a;font-weight:600}.da-demo-note{font-size:10px;color:#94a3b8;line-height:1.4}.da-demo-tools button[hidden]{display:none}
+@media(max-width:1000px){.pr-workspace-grid{grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:minmax(200px,1fr) minmax(240px,1fr)}.pr-source-panel,.pr-project-panel{display:none}.pr-program-monitor{grid-column:1;grid-row:1}.pr-timeline-panel{grid-column:1;grid-row:2;height:auto}.pr-plugin-dock{grid-column:2;grid-row:1/3}}
+@media(max-width:650px){body{height:auto;min-height:100vh;overflow:auto}.pr-workspace-grid{grid-template-columns:1fr;grid-template-rows:230px auto 320px}.pr-program-monitor{grid-column:1;grid-row:1}.pr-plugin-dock{grid-column:1;grid-row:2}.pr-timeline-panel{grid-column:1;grid-row:3}.pr-menu-bar,.cta-center-msg{display:none}.da-demo-tools{margin-top:0}}
+
     </style>
 </head>
 <body>
@@ -1289,7 +1319,7 @@
         <div class="cta-center-msg">
             <span>⚡ Interactive Premiere Pro Simulator:</span> Test the silence cutting algorithm live inside this simulated Premiere Pro interface!
         </div>
-        <a href="https://raybornlabs.gumroad.com/l/eyocco" target="_blank" class="cta-buy-btn">
+        <a href="https://raybornlabs.gumroad.com/l/deadair" target="_blank" class="cta-buy-btn">
             <span>Get DeadAir for $5</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -1307,7 +1337,7 @@
             </div>
             <div class="pr-app-title">
                 <span class="pr-app-badge">Pr</span>
-                <span>Adobe Premiere Pro 2026 — Podcast_Interview_Master.prproj</span>
+                <span>Adobe Premiere Pro — Podcast_Interview_Master.prproj (Simulator)</span>
             </div>
             <div class="pr-menu-bar">
                 <span class="pr-menu-item">File</span>
@@ -1321,9 +1351,9 @@
 
         <!-- Workspaces Bar -->
         <div class="pr-workspaces-bar">
-            <span class="ws-tab">Editing</span>
+            <span class="ws-tab active">Editing</span>
             <span class="ws-tab">Color</span>
-            <span class="ws-tab active">DeadAir Precision Cut</span>
+            <span class="ws-tab">Assembly</span>
             <span class="ws-tab">Audio</span>
             <span class="ws-tab">Effects</span>
         </div>
@@ -1331,6 +1361,8 @@
         <!-- Main Workspace Grid -->
         <div class="pr-workspace-grid">
 
+            <div class="pr-source-panel"><div class="panel-tab-bar"><div class="panel-tab-active">Source: (no clips)</div><span>Effect Controls</span></div><div class="native-preview"><div class="native-preview-inner">No source clip</div></div><div class="monitor-controls-strip"><span class="timecode-display">00:00:00:00</span><span style="color:#888">◀ &nbsp; ▷ &nbsp; ▶</span></div></div>
+            <div class="pr-project-panel"><div class="panel-tab-bar"><div class="panel-tab-active">Project: Podcast_Interview_Master</div><span>Effects</span></div><div class="native-bin"><div class="bin-seq">▤ Podcast_Interview_Master</div><div>▱ Cam_A_Intro.mp4</div><div>▱ Cam_A_Workflow.mp4</div><div>▱ Cam_A_ManualPain.mp4</div><div>▱ Cam_A_DeadAirFix.mp4</div><div>♫ Voice_01.wav</div><div>♫ Voice_02.wav</div><div>♫ Voice_03.wav</div><div>♫ Voice_04.wav</div></div></div>
             <!-- TOP-LEFT: PROGRAM MONITOR -->
             <div class="pr-program-monitor">
                 <div class="panel-tab-bar">
@@ -1446,114 +1478,18 @@
                 </div>
             </div>
 
-            <!-- RIGHT COLUMN: DOCKED DEADAIR EXTENSION -->
             <div class="pr-plugin-dock">
-                <div class="panel-brand-header">
-                    <div class="brand-meta">
-                        <div class="brand-logo-sq">D</div>
-                        <div class="brand-title-wrap">
-                            <span class="brand-name">DEADAIR</span>
-                            <span class="brand-author">BY RAYBORN LABS</span>
-                        </div>
-                    </div>
-                    <div class="license-status-badge">
-                        <div class="status-dot-green"></div>
-                        <span>PRO ACTIVE</span>
-                    </div>
+                <div class="panel-tab-bar"><div class="panel-tab-active">DeadAir</div><span style="margin-left:auto">☰</span></div>
+                <div class="da-panel">
+                    <div class="da-brand"><div class="da-identity"><div class="da-logo"><svg width="20" height="20" viewBox="0 0 80 80" fill="none"><defs><linearGradient id="deadairGrad" x1="16" y1="16" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><polygon points="20,16 40,16 48,26 48,54 40,64 20,64" fill="url(#deadairGrad)" opacity=".95"/><polygon points="28,26 36,26 40,32 40,48 36,54 28,54" fill="#17171c"/><polygon points="40,12 66,48 58,58 38,28" fill="#fff"/><polygon points="48,46 64,68 54,68 42,52" fill="url(#deadairGrad)"/><circle cx="44" cy="40" r="4.5" fill="#17171c" stroke="#fff" stroke-width="2"/><circle cx="44" cy="40" r="1.8" fill="#c084fc"/><line x1="14" y1="40" x2="68" y2="40" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 3"/></svg></div><div class="da-titles"><span class="da-name">DEADAIR</span><span class="da-studio">RAYBORN LABS</span></div></div><div class="da-status" title="Browser demo only; no license required"><i></i> DEMO</div></div>
+                    <div class="da-tabs"><button class="da-tab active" id="tabSelectedClip">Selected</button><button class="da-tab" id="tabWholeTimeline">Timeline</button><button class="da-tab" id="tabBackup">Backup</button></div>
+                    <label class="da-review" id="daReview"><span class="da-review-left"><span class="da-switch"><input type="checkbox" id="chkReviewMode"><i></i></span><span id="reviewModeLabel">Review Mode: OFF</span></span><span class="da-review-badge" id="daReviewBadge">DIRECT CUT</span></label>
+                    <div class="da-settings"><label class="da-row"><span>Threshold</span><span class="da-number"><input type="number" id="sliderThreshold" value="-30" step="1" min="-100" max="0"><span>dB</span></span></label><label class="da-row"><span>Min Silence</span><span class="da-number"><input type="number" id="sliderMinSilence" value="0.5" step="0.1" min="0.1"><span>s</span></span></label><label class="da-row"><span>Padding</span><span class="da-number"><input type="number" id="sliderPadding" value="0.1" step="0.05" min="0"><span>s</span></span></label></div>
+                    <button class="da-cut" id="btnCutAction"><div class="da-cut-text"><span class="da-slice top">CUT SILENCE</span><span class="da-slice bottom">CUT SILENCE</span></div><div class="scissor-runner"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><g class="scissor-blade-top"><circle cx="6" cy="6" r="3" stroke="#ef4444" stroke-width="2.2"/><path d="M8.12 8.12L20 20" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/></g><g class="scissor-blade-bottom"><circle cx="6" cy="18" r="3" stroke="#ef4444" stroke-width="2.2"/><path d="M8.12 15.88L20 4" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></div></button>
+                    <div class="da-subline" id="statusSubline"><i class="subline-dot" id="sublineDot"></i><span id="sublineText">Ready: Select a clip on timeline to cut</span></div>
                 </div>
-
-                <div class="plugin-body-content">
-                    
-                    <!-- Selection Mode Tabs -->
-                    <div class="plugin-mode-tabs">
-                        <button class="plugin-tab-btn active" id="tabSelectedClip">Selected Clip</button>
-                        <button class="plugin-tab-btn" id="tabWholeTimeline">Whole Timeline</button>
-                    </div>
-
-                    <!-- Precision Dials Card -->
-                    <div class="controls-card">
-                        <div class="control-row">
-                            <div class="control-label-row">
-                                <span>SILENCE THRESHOLD</span>
-                                <span class="control-value-badge" id="lblThreshold">-30 dB</span>
-                            </div>
-                            <input type="range" class="control-slider" id="sliderThreshold" min="-50" max="-15" value="-30" step="1">
-                        </div>
-
-                        <div class="control-row">
-                            <div class="control-label-row">
-                                <span>MIN SILENCE DURATION</span>
-                                <span class="control-value-badge" id="lblMinSilence">0.50 s</span>
-                            </div>
-                            <input type="range" class="control-slider" id="sliderMinSilence" min="0.2" max="1.5" value="0.5" step="0.05">
-                        </div>
-
-                        <div class="control-row">
-                            <div class="control-label-row">
-                                <span>PADDING BUFFER</span>
-                                <span class="control-value-badge" id="lblPadding">0.15 s</span>
-                            </div>
-                            <input type="range" class="control-slider" id="sliderPadding" min="0.05" max="0.40" value="0.15" step="0.01">
-                        </div>
-                    </div>
-
-                    <!-- Detection Metrics -->
-                    <div class="metrics-card">
-                        <div class="metric-item">
-                            <span class="metric-title">Target Pauses</span>
-                            <span class="metric-val" id="metricGapsCount">--</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-title">Silence Time</span>
-                            <span class="metric-val" id="metricSilenceDuration">--</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-title">Sequence Duration</span>
-                            <span class="metric-val" id="metricOrigDuration">01:42</span>
-                        </div>
-                        <div class="metric-item">
-                            <span class="metric-title">Projected Save</span>
-                            <span class="metric-val saved" id="metricTimeSaved">--</span>
-                        </div>
-                    </div>
-
-                    <!-- Review Mode Toggle -->
-                    <div class="review-mode-toggle-bar">
-                        <span id="reviewModeLabel">Review Mode: OFF</span>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="chkReviewMode">
-                            <span class="toggle-slider"></span>
-                        </label>
-                    </div>
-
-                    <!-- Primary Action Cut Button -->
-                    <button class="btn-cut-action" id="btnCutAction">
-                        <span>✂️ CUT DEAD AIR</span>
-                    </button>
-
-                    <!-- Real-Time Status Subline -->
-                    <div class="status-subline-pill" id="statusSubline">
-                        <div class="subline-dot" id="sublineDot"></div>
-                        <span id="sublineText">Ready to cut whole sequence</span>
-                    </div>
-
-                    <!-- Reset / Undo Button -->
-                    <button class="btn-reset-timeline" id="btnResetTimeline">
-                        ↺ Reset Sequence to Original (Cmd+Z)
-                    </button>
-
-                    <!-- Dock Bottom Direct Buy Teaser -->
-                    <div class="dock-footer-cta">
-                        <span class="dock-cta-title">Ready for your actual edits?</span>
-                        <span class="dock-cta-sub">Save 40+ minutes on every podcast, interview, & YouTube cut.</span>
-                        <a href="https://raybornlabs.gumroad.com/l/eyocco" target="_blank" class="dock-cta-btn">
-                            Get DeadAir — $5 Instant Access
-                        </a>
-                    </div>
-
-                </div>
+                <div class="da-demo-tools"><div class="da-demo-heading">DEMO CONTROLS · Not part of the plugin</div><button class="btn-reset-timeline" id="btnResetTimeline">↺ Reset Sequence (Cmd/Ctrl+Z)</button><button class="btn-reset-timeline" id="btnOriginalSequence" hidden>Open original sequence</button><div class="da-demo-note">Sample timeline and simulated audio. No Adobe installation or license needed.</div></div>
             </div>
-
         </div>
     </div>
 
@@ -1576,7 +1512,7 @@
                 </div>
             </div>
             <div class="modal-btn-row">
-                <a href="https://raybornlabs.gumroad.com/l/eyocco" target="_blank" class="modal-primary-btn">
+                <a href="https://raybornlabs.gumroad.com/l/deadair" target="_blank" class="modal-primary-btn">
                     <span>Get DeadAir for $5</span>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -1659,7 +1595,7 @@
             showDetectedSilence: false, // Clean startup: false until user clicks Cut/Mark
             threshold: -30,
             minSilence: 0.50,
-            padding: 0.15,
+            padding: 0.10,
             audioMuted: false,
             clips: JSON.parse(JSON.stringify(INITIAL_CLIPS))
         };
@@ -1686,13 +1622,15 @@
 
         const tabSelectedClip = document.getElementById('tabSelectedClip');
         const tabWholeTimeline = document.getElementById('tabWholeTimeline');
+        const tabBackup = document.getElementById('tabBackup');
+        const originalSequenceButton = document.getElementById('btnOriginalSequence');
 
         const sliderThreshold = document.getElementById('sliderThreshold');
-        const lblThreshold = document.getElementById('lblThreshold');
+        
         const sliderMinSilence = document.getElementById('sliderMinSilence');
-        const lblMinSilence = document.getElementById('lblMinSilence');
+        
         const sliderPadding = document.getElementById('sliderPadding');
-        const lblPadding = document.getElementById('lblPadding');
+        
         const chkReviewMode = document.getElementById('chkReviewMode');
         const reviewModeLabel = document.getElementById('reviewModeLabel');
         const btnCutAction = document.getElementById('btnCutAction');
@@ -1701,10 +1639,10 @@
         const sublineText = document.getElementById('sublineText');
         const btnResetTimeline = document.getElementById('btnResetTimeline');
 
-        const metricGapsCount = document.getElementById('metricGapsCount');
-        const metricSilenceDuration = document.getElementById('metricSilenceDuration');
-        const metricOrigDuration = document.getElementById('metricOrigDuration');
-        const metricTimeSaved = document.getElementById('metricTimeSaved');
+        
+        
+        
+        
 
         const successModal = document.getElementById('successModal');
         const modalBtnRestart = document.getElementById('modalBtnRestart');
@@ -1898,19 +1836,19 @@
 
                 // Silence gap overlays:
                 // In Selected Clip mode: ONLY show on target clip!
-                const isTargetClip = (state.mode === 'timeline') || (state.mode === 'clip' && clip.id === state.selectedClipId);
+                const isTargetClip = (state.mode !== 'clip') || (state.mode === 'clip' && clip.id === state.selectedClipId);
                 if (state.showDetectedSilence && isTargetClip && !clip.isCut) {
                     let subOffset = 0;
                     clip.subsegments.forEach((seg) => {
-                        if (seg.type === 'silence') {
-                            const gapLeftPct = (subOffset / clip.duration) * 100;
-                            const gapWidthPct = (seg.duration / clip.duration) * 100;
+                        if (eligibleSilence(seg)) {
+                            const gapLeftPct = ((subOffset + state.padding) / clip.duration) * 100;
+                            const gapWidthPct = (removable(seg) / clip.duration) * 100;
 
                             const gap = document.createElement('div');
                             gap.className = 'silence-gap-overlay';
                             gap.style.left = `${gapLeftPct}%`;
                             gap.style.width = `${gapWidthPct}%`;
-                            gap.innerHTML = `<div class="silence-gap-label">⚠️ ${seg.duration.toFixed(1)}s DEAD AIR</div>`;
+                            gap.innerHTML = `<div class="silence-gap-label">⚠️ ${removable(seg).toFixed(1)}s DEAD AIR</div>`;
                             aClip.appendChild(gap);
                         }
                         subOffset += seg.duration;
@@ -1960,101 +1898,33 @@
             });
         }
 
-        function selectClip(clipId) {
-            state.selectedClipId = clipId;
-            state.mode = 'clip';
-            tabSelectedClip.classList.add('active');
-            tabWholeTimeline.classList.remove('active');
-
-            const target = state.clips.find(c => c.id === clipId);
-            timelineModeHint.innerHTML = `Mode: <b>Selected Clip: ${target ? target.name : 'Clip'}</b> (Other clips stay locked)`;
-            
-            updateMetrics();
-            renderClips();
+        function setCutLabel(label, cls='') {
+            btnCutAction.className='da-cut'+(cls?' '+cls:'');
+            btnCutAction.querySelectorAll('.da-slice').forEach(el=>el.textContent=label);
         }
-
-        // --- 6. METRICS & TIME DISPLAY ---
-        function updateMetrics() {
-            if (state.mode === 'clip') {
-                const target = state.clips.find(c => c.id === state.selectedClipId);
-                if (!target) return;
-
-                let silenceCount = 0;
-                let silenceDuration = 0;
-                target.subsegments.forEach(s => {
-                    if (s.type === 'silence') {
-                        silenceCount++;
-                        silenceDuration += s.duration;
-                    }
-                });
-
-                const orig = INITIAL_CLIPS.find(c => c.id === target.id);
-                const origDur = orig ? orig.duration : target.duration;
-                const pctSaved = origDur > 0 ? ((silenceDuration / origDur) * 100).toFixed(1) : 0;
-
-                metricGapsCount.innerText = `${silenceCount} pause${silenceCount === 1 ? '' : 's'}`;
-                metricSilenceDuration.innerText = `${silenceDuration.toFixed(1)}s`;
-                metricOrigDuration.innerText = formatTimecode(target.duration).substring(3);
-                metricTimeSaved.innerText = `${pctSaved}%`;
-
-                const shortName = target.name.split('_')[0] + '_' + target.name.split('_')[1];
-
-                if (target.isCut) {
-                    btnCutAction.className = 'btn-cut-action completed-state';
-                    btnCutAction.innerHTML = `<span>✓ ${shortName} ALREADY CLEAN</span>`;
-                    sublineText.innerText = `${target.name} has no dead air remaining. Other clips untouched.`;
-                    sublineDot.className = 'subline-dot';
-                } else if (state.isReviewMode) {
-                    btnCutAction.className = 'btn-cut-action review-state';
-                    btnCutAction.innerHTML = `<span>🔍 MARK SILENCE IN ${shortName}</span>`;
-                    sublineText.innerText = `Review Mode: Ready to mark silence in ${target.name} only`;
-                    sublineDot.className = 'subline-dot';
-                } else {
-                    btnCutAction.className = 'btn-cut-action';
-                    btnCutAction.innerHTML = `<span>✂️ CUT ONLY ${shortName.toUpperCase()} (PRESERVE SYNC)</span>`;
-                    sublineText.innerText = `Target: ${target.name} only (${silenceDuration.toFixed(1)}s silence). Other clips stay locked.`;
-                    sublineDot.className = 'subline-dot';
-                }
-            } else {
-                let silenceCount = 0;
-                let silenceDuration = 0;
-
-                state.clips.forEach(c => {
-                    c.subsegments.forEach(s => {
-                        if (s.type === 'silence') {
-                            silenceCount++;
-                            silenceDuration += s.duration;
-                        }
-                    });
-                });
-
-                const totalSequenceDur = state.clips.reduce((a, c) => a + c.duration, 0);
-                const pctSaved = totalSequenceDur > 0 ? ((silenceDuration / totalSequenceDur) * 100).toFixed(1) : 0;
-
-                metricGapsCount.innerText = `${silenceCount} pause${silenceCount === 1 ? '' : 's'}`;
-                metricSilenceDuration.innerText = `${silenceDuration.toFixed(1)}s`;
-                metricOrigDuration.innerText = formatTimecode(totalSequenceDur).substring(3);
-                metricTimeSaved.innerText = `${pctSaved}%`;
-
-                if (silenceCount === 0) {
-                    btnCutAction.className = 'btn-cut-action completed-state';
-                    btnCutAction.innerHTML = '<span>✓ ALL CLIPS CLEAN</span>';
-                    sublineText.innerText = 'Whole sequence has been ripple-cleaned!';
-                    sublineDot.className = 'subline-dot';
-                } else if (state.isReviewMode) {
-                    btnCutAction.className = 'btn-cut-action review-state';
-                    btnCutAction.innerHTML = '<span>🔍 MARK GAPS ACROSS SEQUENCE</span>';
-                    sublineText.innerText = `Review Mode: Ready to mark ${silenceCount} gaps across sequence`;
-                    sublineDot.className = 'subline-dot';
-                } else {
-                    btnCutAction.className = 'btn-cut-action';
-                    btnCutAction.innerHTML = '<span>✂️ RIPPLE CUT ENTIRE TIMELINE (ALL 4 CLIPS)</span>';
-                    sublineText.innerText = `Ready to ripple delete ${silenceCount} pauses across all sequence clips`;
-                    sublineDot.className = 'subline-dot';
-                }
-            }
+        function eligibleSilence(seg){return seg.type==='silence' && -60<=state.threshold && seg.duration>=state.minSilence && seg.duration>2*state.padding && !seg.cleaned}
+        function removable(seg){return eligibleSilence(seg)?Math.max(0,seg.duration-2*state.padding):0}
+        function targetClips(){return state.mode==='clip'?state.clips.filter(c=>c.id===state.selectedClipId):state.clips}
+        function setMode(mode){
+            if(btnCutAction.disabled)return;
+            state.mode=mode;state.isMarked=false;state.showDetectedSilence=false;
+            tabSelectedClip.classList.toggle('active',mode==='clip');tabWholeTimeline.classList.toggle('active',mode==='timeline');tabBackup.classList.toggle('active',mode==='backup');
+            chkReviewMode.disabled=mode==='backup';if(mode==='backup'){state.isReviewMode=false;chkReviewMode.checked=false}
+            const target=state.clips.find(c=>c.id===state.selectedClipId);
+            timelineModeHint.textContent=mode==='clip'?'Selected: '+(target?.name||'Clip'):mode==='backup'?'Backup: duplicate sequence and cut':'Timeline: all clips';
+            updateMetrics();renderClips();
         }
-
+        function selectClip(clipId){if(btnCutAction.disabled)return;state.selectedClipId=clipId;setMode('clip')}
+        function updateMetrics(){
+            const disabled=state.mode==='backup',on=state.isReviewMode&&!disabled;
+            document.getElementById('daReview').className='da-review'+(disabled?' disabled':on?' active':'');
+            reviewModeLabel.textContent='Review Mode: '+(on?'ON':'OFF');
+            document.getElementById('daReviewBadge').textContent=disabled?'AUTO-CUT ONLY':on?'MARK GAPS':'DIRECT CUT';
+            setCutLabel(on?(state.isMarked?'DELETE GAPS':'MARK GAPS'):'CUT SILENCE',state.isMarked?'ready-to-delete':'');
+            sublineDot.className='subline-dot';
+            sublineText.textContent=state.mode==='clip'?'Ready: Select a clip on timeline to cut':disabled?'Ready: Duplicate sequence and cut':'Ready: Cut entire timeline';
+            sublineText.title=sublineText.textContent;
+        }
         // --- 7. PLAYBACK TRANSPORT ---
         let lastTimestamp = 0;
 
@@ -2126,202 +1996,43 @@
             }
         }
 
-        // --- 8. MODE SWITCHING: "SELECTED CLIP" VS "WHOLE TIMELINE" ---
-        tabSelectedClip.addEventListener('click', () => {
-            state.mode = 'clip';
-            tabSelectedClip.classList.add('active');
-            tabWholeTimeline.classList.remove('active');
-            const target = state.clips.find(c => c.id === state.selectedClipId);
-            timelineModeHint.innerHTML = `Mode: <b>Selected Clip: ${target ? target.name : 'Clip'}</b> (Other clips stay locked)`;
-            updateMetrics();
-            renderClips();
-        });
-
-        tabWholeTimeline.addEventListener('click', () => {
-            state.mode = 'timeline';
-            tabWholeTimeline.classList.add('active');
-            tabSelectedClip.classList.remove('active');
-            timelineModeHint.innerHTML = 'Mode: <b>Whole Timeline</b> (Ripple deletes across entire sequence)';
-            updateMetrics();
-            renderClips();
-        });
-
-        // Review Mode Toggle
-        chkReviewMode.addEventListener('change', (e) => {
-            state.isReviewMode = e.target.checked;
-            reviewModeLabel.innerText = state.isReviewMode ? 'Review Mode: ON' : 'Review Mode: OFF';
-            updateMetrics();
-        });
-
-        // Dials
-        sliderThreshold.addEventListener('input', (e) => {
-            state.threshold = parseInt(e.target.value);
-            lblThreshold.innerText = `${state.threshold} dB`;
-            updateMetrics();
-        });
-        sliderMinSilence.addEventListener('input', (e) => {
-            state.minSilence = parseFloat(e.target.value);
-            lblMinSilence.innerText = `${state.minSilence.toFixed(2)} s`;
-            updateMetrics();
-        });
-        sliderPadding.addEventListener('input', (e) => {
-            state.padding = parseFloat(e.target.value);
-            lblPadding.innerText = `${state.padding.toFixed(2)} s`;
-            updateMetrics();
-        });
-
-        // --- 9. PRIMARY ACTION BUTTON (CUT / REVIEW) ---
-        btnCutAction.addEventListener('click', () => {
+        // Browser-only simulation: the sample gaps have a fixed -60 dB level.
+        tabSelectedClip.addEventListener('click',()=>setMode('clip'));tabWholeTimeline.addEventListener('click',()=>setMode('timeline'));tabBackup.addEventListener('click',()=>setMode('backup'));
+        chkReviewMode.addEventListener('change',e=>{state.isReviewMode=e.target.checked;state.isMarked=false;state.showDetectedSilence=false;updateMetrics();renderClips()});
+        [[sliderThreshold,'threshold',-100,0],[sliderMinSilence,'minSilence',.1,Infinity],[sliderPadding,'padding',0,Infinity]].forEach(([el,key,min,max])=>el.addEventListener('input',()=>{if(el.value==='')return;state[key]=Math.min(max,Math.max(min,Number(el.value)));state.isMarked=false;state.showDetectedSilence=false;updateMetrics();renderClips()}));
+        let originalSequence=null, operationId=0;
+        originalSequenceButton.addEventListener('click',()=>{if(!originalSequence||btnCutAction.disabled)return;state.clips=originalSequence;originalSequence=null;originalSequenceButton.hidden=true;backupToast.style.display='none';state.currentTime=0;setMode('timeline')});
+        function lockPanel(locked){btnCutAction.disabled=locked;[tabSelectedClip,tabWholeTimeline,tabBackup,sliderThreshold,sliderMinSilence,sliderPadding].forEach(x=>x.disabled=locked);chkReviewMode.disabled=locked||state.mode==='backup'}
+        btnCutAction.addEventListener('click',()=>{
+            if(btnCutAction.disabled)return;
             initAudio();
-
-            if (state.isReviewMode && !state.isMarked) {
-                executeMarkGaps();
-            } else {
-                executeRippleCut();
-            }
+            const targets=targetClips(),count=targets.reduce((n,c)=>n+c.subsegments.filter(eligibleSilence).length,0);
+            if(!count){sublineText.textContent='No matching silence gaps found';return}
+            const token=++operationId,mark=state.isReviewMode&&!state.isMarked&&state.mode!=='backup',backup=state.mode==='backup';
+            lockPanel(true);state.showDetectedSilence=true;sublineDot.className='subline-dot busy';sublineText.textContent=mark?'Scanning audio for silence...':backup?'Duplicating sequence for safety backup...':'Reading timeline audio stream...';
+            if(!mark)setCutLabel(state.isMarked?'DELETE GAPS':'CUT SILENCE','slicing');
+            renderClips();
+            setTimeout(()=>{
+                if(token!==operationId)return;
+                if(mark){state.isMarked=true;setCutLabel('DELETE GAPS','ready-to-delete');sublineText.textContent='Marked '+count+' silence gap(s). Ready to delete.';sublineDot.className='subline-dot';lockPanel(false);return}
+                if(backup){originalSequence=JSON.parse(JSON.stringify(state.clips));originalSequenceButton.hidden=false;backupToast.style.display='flex'}
+                document.querySelectorAll('.silence-gap-overlay').forEach(e=>e.classList.add('cut-active'));playSnapSound();
+                let removed=0,shift=0;
+                const ids=new Set(targets.map(c=>c.id));
+                state.clips=state.clips.map(c=>{
+                    let durationRemoved=0;
+                    const parts=ids.has(c.id)?c.subsegments.flatMap(seg=>{const d=removable(seg);if(!d)return [seg];durationRemoved+=d;return state.padding>0?[{type:'silence',duration:2*state.padding,cleaned:true}]:[]}):c.subsegments;
+                    const start=c.start-shift;shift+=durationRemoved;removed+=durationRemoved;
+                    return {...c,start,duration:c.duration-durationRemoved,subsegments:parts,isCut:c.isCut||durationRemoved>0};
+                });
+                state.currentTime=0;state.showDetectedSilence=false;state.isMarked=false;
+                renderClips();setCutLabel('COMPLETED','success');sublineDot.className='subline-dot';sublineText.textContent='Removed '+removed.toFixed(2)+'s of dead air';
+                setTimeout(()=>{if(token!==operationId)return;lockPanel(false);updateMetrics()},2200);
+            },mark?600:1050);
         });
-
-        function executeMarkGaps() {
-            state.showDetectedSilence = true;
-            sublineDot.className = 'subline-dot busy';
-            btnCutAction.disabled = true;
-
-            const isClipMode = (state.mode === 'clip');
-            const target = state.clips.find(c => c.id === state.selectedClipId);
-            const shortName = target ? (target.name.split('_')[0] + '_' + target.name.split('_')[1]) : 'Clip';
-
-            sublineText.innerText = isClipMode 
-                ? `Scanning selected ${target ? target.name : 'clip'}...`
-                : 'Scanning whole sequence across all tracks...';
-
-            renderClips();
-
-            setTimeout(() => {
-                sublineText.innerText = isClipMode
-                    ? `Silence gaps marked in ${target.name}. Other clips locked.`
-                    : 'Silence gaps marked across all sequence clips.';
-                sublineDot.className = 'subline-dot';
-                state.isMarked = true;
-                btnCutAction.disabled = false;
-                btnCutAction.className = 'btn-cut-action delete-state';
-                btnCutAction.innerHTML = isClipMode
-                    ? `<span>🗑️ DELETE GAPS IN ${shortName.toUpperCase()}</span>`
-                    : '<span>🗑️ DELETE ALL MARKED GAPS</span>';
-            }, 600);
-        }
-
-        function executeRippleCut() {
-            state.showDetectedSilence = true;
-            sublineDot.className = 'subline-dot busy';
-            btnCutAction.disabled = true;
-
-            const isClipMode = (state.mode === 'clip');
-            const targetClip = state.clips.find(c => c.id === state.selectedClipId);
-            const shortName = targetClip ? (targetClip.name.split('_')[0] + '_' + targetClip.name.split('_')[1]) : 'Clip';
-
-            // Step 1: Premiere Sequence Auto-Backup Toast
-            sublineText.innerText = 'Creating sequence backup in Premiere...';
-            backupToast.style.display = 'flex';
-            renderClips();
-
-            setTimeout(() => {
-                // Step 2: Cut animation ONLY on targeted clip(s)
-                sublineText.innerText = isClipMode
-                    ? `Cutting dead air in ${targetClip.name} only (sync preserved)...`
-                    : 'Ripple deleting dead air across entire sequence...';
-
-                if (isClipMode) {
-                    const targetEls = document.querySelectorAll(`.timeline-clip[data-clip-id="${state.selectedClipId}"]`);
-                    targetEls.forEach(el => {
-                        el.querySelectorAll('.silence-gap-overlay').forEach(gapEl => gapEl.classList.add('cut-active'));
-                    });
-                } else {
-                    document.querySelectorAll('.silence-gap-overlay').forEach(gapEl => gapEl.classList.add('cut-active'));
-                }
-                playSnapSound();
-            }, 650);
-
-            setTimeout(() => {
-                // Step 3: Remove silence from targeted clip(s)
-                let removedSilenceSec = 0;
-
-                if (isClipMode) {
-                    // SELECTED CLIP MODE:
-                    // ONLY targetClip is cut and shortened.
-                    // ALL OTHER CLIPS REMAIN EXACTLY AT THEIR START TIMECODE (NO SHIFTING)!
-                    const beforeDur = targetClip.duration;
-                    targetClip.subsegments.forEach(s => {
-                        if (s.type === 'silence') {
-                            removedSilenceSec += s.duration;
-                        }
-                    });
-
-                    state.clips = state.clips.map(c => {
-                        if (c.id === state.selectedClipId) {
-                            return {
-                                ...c,
-                                isCut: true,
-                                duration: c.duration - removedSilenceSec,
-                                subsegments: c.subsegments.filter(s => s.type !== 'silence')
-                            };
-                        }
-                        // Other clips stay exactly as they are!
-                        return c;
-                    });
-
-                    const boost = beforeDur > 0 ? ((removedSilenceSec / beforeDur) * 100).toFixed(0) : 0;
-                    modalTitle.innerText = `${targetClip.name} Cut Successfully!`;
-                    modalDesc.innerHTML = `DeadAir removed <b>${removedSilenceSec.toFixed(1)}s</b> of dead air from <b>${targetClip.name}</b> only.<br><br><span style="color:#38bdf8;font-weight:700;">Timeline Sync Preserved:</span> <span style="color:#cbd5e1;">Clips 1, 3, and 4 were NOT cut and remained 100% locked in place on your timeline.</span>`;
-                    modalTimeRemoved.innerText = `${removedSilenceSec.toFixed(1)} Seconds`;
-                    modalSpeedBoost.innerText = `+${boost}% in ${shortName}`;
-
-                } else {
-                    // WHOLE TIMELINE MODE:
-                    // Processes all clips and ripple deletes gaps between them!
-                    let currentOffset = 0;
-                    state.clips = state.clips.map(c => {
-                        let clipSilence = 0;
-                        c.subsegments.forEach(s => {
-                            if (s.type === 'silence') clipSilence += s.duration;
-                        });
-                        removedSilenceSec += clipSilence;
-
-                        const newDur = c.duration - clipSilence;
-                        const updatedClip = {
-                            ...c,
-                            isCut: true,
-                            start: currentOffset,
-                            duration: newDur,
-                            subsegments: c.subsegments.filter(s => s.type !== 'silence')
-                        };
-                        currentOffset += newDur;
-                        return updatedClip;
-                    });
-
-                    modalTitle.innerText = 'Dead Air Cut Across Entire Sequence!';
-                    modalDesc.innerHTML = `DeadAir backed up your sequence and automatically ripple-deleted <b>${removedSilenceSec.toFixed(1)}s</b> of silent pauses across all clips in your sequence into a tight edit.`;
-                    modalTimeRemoved.innerText = `${removedSilenceSec.toFixed(1)} Seconds`;
-                    modalSpeedBoost.innerText = `+${((removedSilenceSec / 97.0) * 100).toFixed(0)}% Faster`;
-                }
-
-                state.showDetectedSilence = false;
-                state.isMarked = false;
-                state.currentTime = 0;
-                renderClips();
-                updateMetrics();
-
-                btnCutAction.disabled = false;
-
-                // Pop success modal
-                setTimeout(() => {
-                    successModal.classList.add('active');
-                }, 400);
-
-            }, 1200);
-        }
-
         // --- 10. RESTART / RESET FUNCTIONALITY ---
         function restartWholeTimeline() {
+            operationId++;lockPanel(false);originalSequence=null;originalSequenceButton.hidden=true;
             state.clips = JSON.parse(JSON.stringify(INITIAL_CLIPS));
             state.showDetectedSilence = false;
             state.isMarked = false;
@@ -2372,6 +2083,7 @@
 
         // Keyboard Shortcuts
         window.addEventListener('keydown', (e) => {
+            if (['INPUT','TEXTAREA','BUTTON'].includes(e.target.tagName)) return;
             if (e.code === 'Space') {
                 e.preventDefault();
                 togglePlayPause();
