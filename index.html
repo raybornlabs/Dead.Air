@@ -1315,24 +1315,41 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
 .track-row{height:59px;border-bottom-color:#353535}.track-row.empty-video{height:34px}.track-row.audio-track{height:66px}.track-header{background:#252525;border-color:#373737}.track-header-title{color:#c2c2c2}.track-header-title span{font-size:9px;color:#888}.track-lane{background:#1a1a1a}.trk-btn{box-shadow:none;border-radius:1px}.tracks-viewport{background:#151515}.timeline-playhead-line{top:26px;bottom:22px;transition:none}.clip-v1{background:#4c6484!important;border-color:#8397b2!important}.clip-a1{background:#45665a!important;border-color:#738c80!important}.clip-a2{background:#655477!important;border-color:#8c7ba2!important;border-radius:1px!important}.timeline-clip{overflow:hidden}.clip-title-label{position:relative;z-index:3;color:#eee;background:#10101045;font-size:9px;letter-spacing:0;font-weight:500;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.clip-thumbnails{position:absolute;left:1px;right:1px;top:17px;bottom:1px;background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/David_Korten,_The_Green_Interview.webm/640px--David_Korten,_The_Green_Interview.webm.jpg");background-size:auto 100%;background-repeat:repeat-x;opacity:.83;pointer-events:none}.clip-status-tag{display:none!important}.timeline-clip.untouched-locked{opacity:1!important}.timeline-clip.selected{outline:1px solid #ededed!important;z-index:2}.edit-seam{position:absolute;top:0;bottom:0;width:1px;background:#d8e6ef;z-index:5;pointer-events:none;box-shadow:1px 0 #0009}.silence-gap-overlay{z-index:7;border:1px solid #f8c85e;background:#d1a43845;border-radius:0}.silence-gap-overlay.cut-active{animation:gapFlash .3s alternate infinite;background:#e36b464d}.silence-gap-label{font-size:8px;white-space:nowrap;overflow:hidden}.sequence-footer{height:22px;flex-shrink:0;display:flex;gap:12px;align-items:center;padding:0 8px;color:#999;font-size:10px;background:#222;border-top:1px solid #353535}.sequence-footer span:last-child{margin-left:auto}#savedTime{color:#a5c9ac}.demo-load{font-size:10px;display:block;color:#bdbdbd;padding:5px 6px;border:1px solid #424242;border-radius:3px;text-align:center;cursor:pointer}.demo-load input{display:none}.da-demo-note a{color:#9db9e3}
 @keyframes gapFlash{to{opacity:.35}}@media(max-width:1000px){.pr-workspace-grid{grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:minmax(200px,1fr) minmax(270px,1fr)}}@media(max-width:650px){.pr-workspace-grid{grid-template-columns:1fr;grid-template-rows:230px auto 360px}}
 
+
+/* Compact storefront strip: no change to the editing workspace or plugin. */
+.rb-store-bar{height:46px;min-height:46px;padding:0 12px;gap:14px;background:#151515;border-bottom:1px solid #373337;flex-shrink:0;display:flex;align-items:center;justify-content:space-between}
+.rb-store-brand{display:flex;align-items:center;gap:8px;flex-shrink:0;text-decoration:none;color:#f4f4f5}
+.rb-brand-mark{width:29px;height:29px;display:grid;place-items:center;border:1px solid #49434f;border-radius:6px;background:#252128;color:#e6e1f0}
+.rb-brand-text{display:flex;flex-direction:column;line-height:1.25;white-space:nowrap}.rb-brand-text strong{font-size:10px;letter-spacing:1.4px;font-weight:750}.rb-brand-text small{font-size:9px;color:#929097}
+.rb-ticker{position:relative;flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.rb-ticker-track{display:flex;width:max-content;animation:rbScroll 38s linear infinite;will-change:transform}.rb-ticker-group{display:flex;align-items:center;flex-shrink:0}
+.rb-ticker-item{display:flex;align-items:center;gap:11px;padding:0 24px;white-space:nowrap;font-size:12px;font-weight:500;color:#c7c3ce}.rb-ticker-mark{font-size:10px;color:#b49afa}
+@keyframes rbScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rb-ticker:hover .rb-ticker-track,.rb-ticker.is-paused .rb-ticker-track{animation-play-state:paused}
+.rb-store-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.rb-ticker-toggle{display:grid;place-items:center;width:24px;height:24px;border:1px solid #414141;border-radius:4px;background:#1b1b1b;color:#a9a6af;cursor:pointer}.rb-ticker-toggle:hover{color:#fff;border-color:#777}
+.rb-store-link{display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #e8d9ee;border-radius:5px;background:#efe3f3;color:#241b2b;text-decoration:none;white-space:nowrap;font-size:11px;font-weight:750;transition:background .15s}.rb-store-link:hover{background:#fff}
+.rb-store-link:focus-visible,.rb-ticker-toggle:focus-visible,.rb-store-brand:focus-visible{outline:2px solid #b49afa;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.rb-ticker-track{animation:none}.rb-ticker-toggle{display:none}}
+@media(max-width:650px){.rb-store-bar{gap:8px;padding:0 8px}.rb-brand-text small{display:none}.rb-brand-mark{width:24px;height:24px}.rb-brand-text strong{font-size:9px;letter-spacing:.5px}.rb-ticker-item{font-size:10px;padding:0 14px}.rb-store-link{padding:6px 8px;font-size:10px}.rb-ticker-toggle{width:20px;height:23px}}
+@media(max-width:360px){.rb-ticker-toggle{display:none}.rb-ticker{min-width:28px}.rb-store-brand{gap:4px}}
+
     </style>
 </head>
 <body>
 
-    <!-- TOP GLOBAL CALL-TO-ACTION BAR -->
-    <header class="cta-header-bar">
-        <div class="cta-brand-tag">
-            <span style="color:#f8fafc;">DeadAir</span>
-            <span style="color:#64748b;">by Rayborn Labs</span>
-            <span class="cta-brand-pill">Browser demo</span>
-        </div>
-        <div class="cta-center-msg">
-            <span>Try it:</span> Select a clip, then click Cut Silence.
-        </div>
-        <a href="https://raybornlabs.gumroad.com/l/deadair" target="_blank" class="cta-buy-btn">
-            <span>Get DeadAir</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    <!-- Rayborn Labs storefront banner, outside the editing workspace -->
+    <header class="cta-header-bar rb-store-bar">
+        <a class="rb-store-brand" href="https://raybornlabs.gumroad.com/" target="_blank" rel="noopener noreferrer" aria-label="Rayborn Labs Gumroad storefront">
+            <span class="rb-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="19" height="19"><path d="M5 19V5h8a4.5 4.5 0 0 1 0 9H9l7 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="m15 6 4-2-1 5" stroke="#b49afa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="rb-brand-text"><strong>RAYBORN LABS</strong><small>Tools for creators</small></span>
         </a>
+        <div class="rb-ticker" id="rbTicker" aria-label="Less silence. More storytelling. Built for video editors. Cut dead air. Keep the conversation. Explore tools by Rayborn Labs.">
+            <div class="rb-ticker-track" aria-hidden="true"><div class="rb-ticker-group"><span class="rb-ticker-item"><span class="rb-ticker-mark" aria-hidden="true">✦</span>Less silence. More storytelling.</span><span class="rb-ticker-item"><span class="rb-ticker-mark" aria-hidden="true">✦</span>Built for video editors.</span><span class="rb-ticker-item"><span class="rb-ticker-mark" aria-hidden="true">✦</span>Cut dead air. Keep the conversation.</span><span class="rb-ticker-item"><span class="rb-ticker-mark" aria-hidden="true">✦</span>Explore tools by Rayborn Labs.</span></div><div class="rb-ticker-group"><span class="rb-ticker-item"><span class="rb-ticker-mark" aria-hidden="true">✦</span>Less silence. More storytelling.</span><span class="rb-ticker-item"><span class="rb-ticker-mark" aria-hidden="true">✦</span>Built for video editors.</span><span class="rb-ticker-item"><span class="rb-ticker-mark" aria-hidden="true">✦</span>Cut dead air. Keep the conversation.</span><span class="rb-ticker-item"><span class="rb-ticker-mark" aria-hidden="true">✦</span>Explore tools by Rayborn Labs.</span></div></div>
+        </div>
+        <div class="rb-store-actions">
+            <button class="rb-ticker-toggle" id="rbTickerToggle" type="button" aria-label="Pause promotional messages" aria-pressed="false" title="Pause scrolling"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3v10m6-10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <a href="https://raybornlabs.gumroad.com/" target="_blank" rel="noopener noreferrer" class="rb-store-link">Visit our store <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
     </header>
 
     <!-- PREMIERE PRO SIMULATOR WINDOW -->
@@ -1523,8 +1540,8 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 </div>
             </div>
             <div class="modal-btn-row">
-                <a href="https://raybornlabs.gumroad.com/l/deadair" target="_blank" class="modal-primary-btn">
-                    <span>Get DeadAir for $5</span>
+                <a href="https://raybornlabs.gumroad.com/" target="_blank" rel="noopener noreferrer" class="modal-primary-btn">
+                    <span>Visit Rayborn Labs</span>
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
                 <button class="modal-close-btn" id="modalBtnRestart">↺ Test Timeline Again (Restart)</button>
@@ -2130,6 +2147,17 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 e.preventDefault();
                 restartWholeTimeline();
             }
+        });
+
+        // Optional promotional strip control. No playback or analysis changes.
+        const rbTicker=document.getElementById('rbTicker');
+        const rbTickerToggle=document.getElementById('rbTickerToggle');
+        rbTickerToggle.addEventListener('click',()=>{
+            const paused=rbTicker.classList.toggle('is-paused');
+            rbTickerToggle.setAttribute('aria-pressed',String(paused));
+            rbTickerToggle.setAttribute('aria-label',paused?'Resume promotional messages':'Pause promotional messages');
+            rbTickerToggle.title=paused?'Resume scrolling':'Pause scrolling';
+            rbTickerToggle.innerHTML=paused?'<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>':'<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 3v10m6-10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
         });
 
         // Initial Clean Render & Metrics
