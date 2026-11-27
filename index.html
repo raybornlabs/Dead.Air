@@ -1305,6 +1305,16 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
 @media(max-width:1000px){.pr-workspace-grid{grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:minmax(200px,1fr) minmax(240px,1fr)}.pr-source-panel,.pr-project-panel{display:none}.pr-program-monitor{grid-column:1;grid-row:1}.pr-timeline-panel{grid-column:1;grid-row:2;height:auto}.pr-plugin-dock{grid-column:2;grid-row:1/3}}
 @media(max-width:650px){body{height:auto;min-height:100vh;overflow:auto}.pr-workspace-grid{grid-template-columns:1fr;grid-template-rows:230px auto 320px}.pr-program-monitor{grid-column:1;grid-row:1}.pr-plugin-dock{grid-column:1;grid-row:2}.pr-timeline-panel{grid-column:1;grid-row:3}.pr-menu-bar,.cta-center-msg{display:none}.da-demo-tools{margin-top:0}}
 
+
+/* Premiere workspace polish; keep the DeadAir controls unchanged. */
+.cta-header-bar{background:#171717;border-color:#333}.cta-brand-pill{background:transparent;border:1px solid #444;color:#aaa;font-weight:600;letter-spacing:0;text-transform:none}.cta-center-msg{color:#aaa}.cta-center-msg span{color:#dedede}.cta-buy-btn{background:#2c68c7}
+.pr-titlebar,.pr-workspaces-bar,.panel-tab-bar,.timeline-tab-bar,.monitor-controls-strip{background:#242424}.pr-workspace-grid{background:#101010;grid-template-columns:minmax(200px,.85fr) minmax(260px,1.55fr) 280px;grid-template-rows:minmax(200px,1.05fr) minmax(270px,1fr)}
+.panel-tab-active{border-bottom-color:#aaa;font-weight:500}.panel-tab-bar,.timeline-tab-bar{font-size:11px;color:#bfbfbf}.panel-tab-bar span{color:#858585}.pr-program-monitor,.pr-source-panel,.pr-project-panel,.pr-timeline-panel{border-color:#303030;border-radius:0}
+.native-preview-inner{position:relative;overflow:hidden}.native-preview-inner img{width:100%;height:100%;object-fit:contain}.native-preview-inner span{position:absolute;bottom:4px;left:6px;color:#ddd;font-size:10px;background:#0008;padding:2px 4px}
+.simulated-video-screen{width:min(92%,640px);max-height:100%;aspect-ratio:16/9;overflow:hidden;background:#080808;isolation:isolate}.simulated-video-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0}.video-speaker-avatar{display:none}.video-title-caption{position:absolute;bottom:6px;left:8px;font-size:9px;color:#ccc;background:#0009;padding:3px 5px;z-index:2;letter-spacing:0;font-weight:500}.video-status-subtitle{position:absolute;top:7px;left:7px;z-index:3;background:#000a;border-radius:2px;padding:4px 6px}.vu-meter-bar{z-index:3;right:5px;top:8px;bottom:8px}.monitor-controls-strip{min-height:32px}.timeline-ruler{background:#212121}.ruler-label{color:#aaa}.timeline-tab-title{font-weight:500}.timeline-hint{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track-row{height:59px;border-bottom-color:#353535}.track-row.empty-video{height:34px}.track-row.audio-track{height:66px}.track-header{background:#252525;border-color:#373737}.track-header-title{color:#c2c2c2}.track-header-title span{font-size:9px;color:#888}.track-lane{background:#1a1a1a}.trk-btn{box-shadow:none;border-radius:1px}.tracks-viewport{background:#151515}.timeline-playhead-line{top:26px;bottom:22px;transition:none}.clip-v1{background:#4c6484!important;border-color:#8397b2!important}.clip-a1{background:#45665a!important;border-color:#738c80!important}.clip-a2{background:#655477!important;border-color:#8c7ba2!important;border-radius:1px!important}.timeline-clip{overflow:hidden}.clip-title-label{position:relative;z-index:3;color:#eee;background:#10101045;font-size:9px;letter-spacing:0;font-weight:500;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.clip-thumbnails{position:absolute;left:1px;right:1px;top:17px;bottom:1px;background-image:url("https://images.pexels.com/videos/6878210/pexels-photo-6878210.jpeg?auto=compress&dpr=1&h=750&w=1260");background-size:auto 100%;background-repeat:repeat-x;opacity:.83;pointer-events:none}.clip-status-tag{display:none!important}.timeline-clip.untouched-locked{opacity:1!important}.timeline-clip.selected{outline:1px solid #ededed!important;z-index:2}.edit-seam{position:absolute;top:0;bottom:0;width:1px;background:#d8e6ef;z-index:5;pointer-events:none;box-shadow:1px 0 #0009}.silence-gap-overlay{z-index:7;border:1px solid #f8c85e;background:#d1a43845;border-radius:0}.silence-gap-overlay.cut-active{animation:gapFlash .3s alternate infinite;background:#e36b464d}.silence-gap-label{font-size:8px;white-space:nowrap;overflow:hidden}.sequence-footer{height:22px;flex-shrink:0;display:flex;gap:12px;align-items:center;padding:0 8px;color:#999;font-size:10px;background:#222;border-top:1px solid #353535}.sequence-footer span:last-child{margin-left:auto}#savedTime{color:#a5c9ac}.demo-load{font-size:10px;display:block;color:#bdbdbd;padding:5px 6px;border:1px solid #424242;border-radius:3px;text-align:center;cursor:pointer}.demo-load input{display:none}.da-demo-note a{color:#9db9e3}
+@keyframes gapFlash{to{opacity:.35}}@media(max-width:1000px){.pr-workspace-grid{grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:minmax(200px,1fr) minmax(270px,1fr)}}@media(max-width:650px){.pr-workspace-grid{grid-template-columns:1fr;grid-template-rows:230px auto 360px}}
+
     </style>
 </head>
 <body>
@@ -1314,13 +1324,13 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
         <div class="cta-brand-tag">
             <span style="color:#f8fafc;">DeadAir</span>
             <span style="color:#64748b;">by Rayborn Labs</span>
-            <span class="cta-brand-pill">Interactive Simulator</span>
+            <span class="cta-brand-pill">Browser demo</span>
         </div>
         <div class="cta-center-msg">
-            <span>⚡ Interactive Premiere Pro Simulator:</span> Test the silence cutting algorithm live inside this simulated Premiere Pro interface!
+            <span>Try it:</span> Select a clip, then click Cut Silence.
         </div>
         <a href="https://raybornlabs.gumroad.com/l/deadair" target="_blank" class="cta-buy-btn">
-            <span>Get DeadAir for $5</span>
+            <span>Get DeadAir</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
     </header>
@@ -1361,7 +1371,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
         <!-- Main Workspace Grid -->
         <div class="pr-workspace-grid">
 
-            <div class="pr-source-panel"><div class="panel-tab-bar"><div class="panel-tab-active">Source: (no clips)</div><span>Effect Controls</span></div><div class="native-preview"><div class="native-preview-inner">No source clip</div></div><div class="monitor-controls-strip"><span class="timecode-display">00:00:00:00</span><span style="color:#888">◀ &nbsp; ▷ &nbsp; ▶</span></div></div>
+            <div class="pr-source-panel"><div class="panel-tab-bar"><div class="panel-tab-active">Source: (no clips)</div><span>Effect Controls</span></div><div class="native-preview"><div class="native-preview-inner"><img class="source-preview-image" src="https://images.pexels.com/videos/6878210/pexels-photo-6878210.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="Sample podcast frame" onerror="this.hidden=true"><span>Sample source</span></div></div><div class="monitor-controls-strip"><span class="timecode-display">00:00:00:00</span><span style="color:#888">◀ &nbsp; ▷ &nbsp; ▶</span></div></div>
             <div class="pr-project-panel"><div class="panel-tab-bar"><div class="panel-tab-active">Project: Podcast_Interview_Master</div><span>Effects</span></div><div class="native-bin"><div class="bin-seq">▤ Podcast_Interview_Master</div><div>▱ Cam_A_Intro.mp4</div><div>▱ Cam_A_Workflow.mp4</div><div>▱ Cam_A_ManualPain.mp4</div><div>▱ Cam_A_DeadAirFix.mp4</div><div>♫ Voice_01.wav</div><div>♫ Voice_02.wav</div><div>♫ Voice_03.wav</div><div>♫ Voice_04.wav</div></div></div>
             <!-- TOP-LEFT: PROGRAM MONITOR -->
             <div class="pr-program-monitor">
@@ -1369,12 +1379,12 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                     <div class="panel-tab-active">Program: Podcast_Interview_Master</div>
                 </div>
                 <div class="monitor-stage-container">
-                    <div class="simulated-video-screen">
+                    <div class="simulated-video-screen" id="programScreen"><video id="demoVideo" muted playsinline preload="metadata" poster="https://images.pexels.com/videos/6878210/pexels-photo-6878210.jpeg?auto=compress&dpr=1&h=750&w=1260" src="https://www.pexels.com/download/video/6878210/"></video>
                         <div class="video-speaker-avatar" id="speakerAvatar">
                             <div class="speaking-ring" id="speakingRing"></div>
                             🎙️
                         </div>
-                        <div class="video-title-caption">EPISODE 14: WORKFLOW AUTOMATION</div>
+                        <div class="video-title-caption">Sample preview · simulated audio</div>
                         <div class="video-status-subtitle" id="videoStatusSub">
                             <span style="width:6px;height:6px;border-radius:50%;background:currentColor;"></span>
                             <span id="videoStatusText">Ready (Spacebar = Play)</span>
@@ -1404,13 +1414,13 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             <div class="pr-timeline-panel">
                 <div class="timeline-tab-bar">
                     <div class="timeline-tab-title">
-                        <span>🎞️ Sequence: Podcast_Interview_Master</span>
+                        <span>Podcast_Interview_Master</span>
                     </div>
                     <div class="timeline-hint" id="timelineModeHint">
                         Mode: <b>Selected Clip: Clip_01_Intro</b> (Click any clip on timeline to target)
                     </div>
                     <div class="timeline-backup-toast" id="backupToast">
-                        <span>🛡️ Auto-Backup Created: Sequence_Master_Backup_01</span>
+                        <span>Backup sequence created</span>
                     </div>
                 </div>
 
@@ -1423,7 +1433,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 </div>
 
                 <!-- Tracks Lane -->
-                <div class="tracks-viewport" id="tracksViewport">
+                <div class="tracks-viewport" id="tracksViewport"><div class="track-row empty-video"><div class="track-header"><div class="track-header-title">V2 <span>Video 2</span></div><div class="track-controls"><div class="trk-btn">◎</div><div class="trk-btn">↔</div></div></div><div class="track-lane"></div></div>
                     
                     <!-- V1 Video Track -->
                     <div class="track-row">
@@ -1448,7 +1458,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                                 <span style="font-size:9px;color:#38bdf8;">Dialogue</span>
                             </div>
                             <div class="track-controls">
-                                <div class="trk-btn active">M</div>
+                                <div class="trk-btn">M</div>
                                 <div class="trk-btn">S</div>
                                 <div class="trk-btn">R</div>
                             </div>
@@ -1470,12 +1480,13 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                         </div>
                         <div class="track-lane" id="laneA2">
                             <div class="timeline-clip clip-a2" style="left: 0%; width: 100%;">
-                                <div class="clip-title-label">🎵 Ambient_Podcast_Bed_Stereo.wav [Sync-Locked]</div>
+                                <div class="clip-title-label">Ambient_Podcast_Bed_Stereo.wav</div>
                             </div>
                         </div>
                     </div>
 
                 </div>
+                <div class="sequence-footer"><span id="sequenceLength">Duration 00:01:43:00</span><span id="savedTime">Removed 00:00:00:00</span><span>30 fps</span></div>
             </div>
 
             <div class="pr-plugin-dock">
@@ -1488,7 +1499,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                     <button class="da-cut" id="btnCutAction"><div class="da-cut-text"><span class="da-slice top">CUT SILENCE</span><span class="da-slice bottom">CUT SILENCE</span></div><div class="scissor-runner"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><g class="scissor-blade-top"><circle cx="6" cy="6" r="3" stroke="#ef4444" stroke-width="2.2"/><path d="M8.12 8.12L20 20" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/></g><g class="scissor-blade-bottom"><circle cx="6" cy="18" r="3" stroke="#ef4444" stroke-width="2.2"/><path d="M8.12 15.88L20 4" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></div></button>
                     <div class="da-subline" id="statusSubline"><i class="subline-dot" id="sublineDot"></i><span id="sublineText">Ready: Select a clip on timeline to cut</span></div>
                 </div>
-                <div class="da-demo-tools"><div class="da-demo-heading">DEMO CONTROLS · Not part of the plugin</div><button class="btn-reset-timeline" id="btnResetTimeline">↺ Reset Sequence (Cmd/Ctrl+Z)</button><button class="btn-reset-timeline" id="btnOriginalSequence" hidden>Open original sequence</button><div class="da-demo-note">Sample timeline and simulated audio. No Adobe installation or license needed.</div></div>
+                <div class="da-demo-tools"><div class="da-demo-heading">DEMO CONTROLS · Not part of the plugin</div><button class="btn-reset-timeline" id="btnResetTimeline">↺ Reset Sequence (Cmd/Ctrl+Z)</button><button class="btn-reset-timeline" id="btnOriginalSequence" hidden>Open original sequence</button><div class="da-demo-note">Illustrative footage; audio and detection are simulated. <a href="https://www.pexels.com/video/a-man-sitting-in-front-of-table-with-microphones-while-talking-6878210/" target="_blank" rel="noopener">Stock preview: cottonbro studio / Pexels</a>.</div><label class="demo-load">Use your own preview footage<input type="file" id="demoMediaInput" accept="video/*"></label><div class="da-demo-note">Preview only; no media is uploaded or analyzed.</div></div>
             </div>
         </div>
     </div>
@@ -1741,12 +1752,32 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             } catch(e){}
         }
 
+        const demoVideo=document.getElementById('demoVideo');
+        const mediaInput=document.getElementById('demoMediaInput');
+        let previewObjectURL=null;
+        demoVideo.addEventListener('error',()=>{if(!previewObjectURL){demoVideo.removeAttribute('src');demoVideo.load()}});
+        demoVideo.addEventListener('loadeddata',()=>refreshTransport());
+        mediaInput.addEventListener('change',()=>{const file=mediaInput.files[0];if(!file)return;if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);previewObjectURL=URL.createObjectURL(file);demoVideo.src=previewObjectURL;demoVideo.load()});
+        function sequenceEnd(){return Math.max(0,...state.clips.map(c=>c.start+c.duration))}
+        function refreshTransport(){
+            const rect=timelineRuler.getBoundingClientRect(),panel=timelineRuler.parentElement.getBoundingClientRect();
+            const t=Math.max(0,state.currentTime);
+            playheadLine.style.left=(rect.left-panel.left+t/BASE_SEQUENCE_DURATION*rect.width)+'px';
+            timecodeDisplay.textContent=formatTimecode(t);
+            if(demoVideo.readyState>=1&&Number.isFinite(demoVideo.duration)&&demoVideo.duration>0){
+                const clip=state.clips.find(c=>t>=c.start&&t<c.start+c.duration);
+                const desired=(clip?t-clip.start+(clip.id-1)*3:0)%demoVideo.duration;
+                if(!state.isPlaying||Math.abs(demoVideo.currentTime-desired)>.65)demoVideo.currentTime=desired;
+                if(state.isPlaying&&clip){if(demoVideo.paused)demoVideo.play().catch(()=>{})}else demoVideo.pause();
+            }
+        }
+        window.addEventListener('resize',()=>{refreshTransport();renderClips()});
         // --- 5. TIMELINE RENDERING & SELECTION ---
         function formatTimecode(seconds) {
             const m = Math.floor(seconds / 60);
             const s = Math.floor(seconds % 60);
             const frames = Math.floor((seconds % 1) * 30);
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
+            return `00:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
         }
 
         function renderRuler() {
@@ -1812,7 +1843,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 vClip.style.left = `${startPct}%`;
                 vClip.style.width = `calc(${widthPct}% - 2px)`;
                 vClip.innerHTML = `
-                    <div class="clip-title-label">${clip.videoName}</div>
+                    <div class="clip-title-label">${clip.videoName}</div><div class="clip-thumbnails"></div>
                     <span class="clip-status-tag ${tagClass}">${tagText}</span>
                 `;
                 vClip.onclick = () => selectClip(clip.id);
@@ -1831,6 +1862,12 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 aClip.onclick = () => selectClip(clip.id);
                 laneA1.appendChild(aClip);
 
+                // Show individual edit boundaries after cutting.
+                let seamAt=0;
+                clip.subsegments.forEach(seg=>{
+                    if(seg.cleaned||seg.cutBoundary){for(const el of [vClip,aClip]){const line=document.createElement('div');line.className='edit-seam';line.style.left=(seamAt/clip.duration*100)+'%';el.appendChild(line)}}
+                    seamAt+=seg.duration;
+                });
                 // Draw waveform
                 setTimeout(() => drawWaveform(aClip.querySelector('canvas'), clip), 20);
 
@@ -1849,7 +1886,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                             gap.style.left = `${gapLeftPct}%`;
                             gap.style.width = `${gapWidthPct}%`;
                             gap.innerHTML = `<div class="silence-gap-label">⚠️ ${removable(seg).toFixed(1)}s DEAD AIR</div>`;
-                            aClip.appendChild(gap);
+                            aClip.appendChild(gap);vClip.appendChild(gap.cloneNode(true));
                         }
                         subOffset += seg.duration;
                     });
@@ -1857,6 +1894,9 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             });
 
             renderRuler();
+            document.getElementById('sequenceLength').textContent='Duration '+formatTimecode(sequenceEnd());
+            document.getElementById('savedTime').textContent='Removed '+formatTimecode(Math.max(0,INITIAL_CLIPS.reduce((n,c)=>n+c.duration,0)-state.clips.reduce((n,c)=>n+c.duration,0)));
+            refreshTransport();
         }
 
         function drawWaveform(canvas, clip) {
@@ -1869,7 +1909,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
 
             const ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, w, h);
-            ctx.fillStyle = '#2dd4bf';
+            ctx.fillStyle = '#b8cfc6';
 
             const mid = h / 2;
             if (clip.duration <= 0) return;
@@ -1881,7 +1921,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
 
                 if (seg.type === 'speech') {
                     // Draw speech wave peaks
-                    ctx.fillStyle = '#2dd4bf';
+                    ctx.fillStyle = '#b8cfc6';
                     for (let x = startX; x < endX; x += 3) {
                         const seed = Math.sin(x * 0.12) * Math.cos(x * 0.28) + 0.35;
                         const amplitude = Math.max(2, Math.abs(seed) * (h * 0.42));
@@ -1891,8 +1931,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                     // Draw flat silence line with subtle amber tint
                     ctx.fillStyle = '#0d9488';
                     ctx.fillRect(startX, mid - 1, endX - startX, 2);
-                    ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
-                    ctx.fillRect(startX, mid - 6, endX - startX, 12);
+
                 }
                 subOffset += seg.duration;
             });
@@ -1936,13 +1975,12 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             lastTimestamp = timestamp;
 
             state.currentTime += delta;
-            if (state.currentTime >= BASE_SEQUENCE_DURATION) {
+            if (state.currentTime >= sequenceEnd()) {
                 state.currentTime = 0;
             }
 
             const pct = (state.currentTime / BASE_SEQUENCE_DURATION) * 100;
-            playheadLine.style.left = `calc(90px + ${pct}% * ((100% - 90px) / 100))`;
-            timecodeDisplay.innerText = formatTimecode(state.currentTime);
+            refreshTransport();
 
             // Determine if current playhead position is inside speech or silence
             let isSpeaking = false;
@@ -1991,6 +2029,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 btnPlayPause.innerText = 'PLAY';
                 btnPlayPause.style.background = '#1e3a8a';
                 playSynthSpeech(false);
+                demoVideo.pause();
                 updateVUMeter(0);
                 speakingRing.classList.remove('active');
             }
@@ -2008,6 +2047,7 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             initAudio();
             const targets=targetClips(),count=targets.reduce((n,c)=>n+c.subsegments.filter(eligibleSilence).length,0);
             if(!count){sublineText.textContent='No matching silence gaps found';return}
+            if(state.isPlaying)togglePlayPause();
             const token=++operationId,mark=state.isReviewMode&&!state.isMarked&&state.mode!=='backup',backup=state.mode==='backup';
             lockPanel(true);state.showDetectedSilence=true;sublineDot.className='subline-dot busy';sublineText.textContent=mark?'Scanning audio for silence...':backup?'Duplicating sequence for safety backup...':'Reading timeline audio stream...';
             if(!mark)setCutLabel(state.isMarked?'DELETE GAPS':'CUT SILENCE','slicing');
@@ -2017,17 +2057,23 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
                 if(mark){state.isMarked=true;setCutLabel('DELETE GAPS','ready-to-delete');sublineText.textContent='Marked '+count+' silence gap(s). Ready to delete.';sublineDot.className='subline-dot';lockPanel(false);return}
                 if(backup){originalSequence=JSON.parse(JSON.stringify(state.clips));originalSequenceButton.hidden=false;backupToast.style.display='flex'}
                 document.querySelectorAll('.silence-gap-overlay').forEach(e=>e.classList.add('cut-active'));playSnapSound();
+                setTimeout(()=>{
+                if(token!==operationId)return;
                 let removed=0,shift=0;
                 const ids=new Set(targets.map(c=>c.id));
                 state.clips=state.clips.map(c=>{
                     let durationRemoved=0;
                     const parts=ids.has(c.id)?c.subsegments.flatMap(seg=>{const d=removable(seg);if(!d)return [seg];durationRemoved+=d;return state.padding>0?[{type:'silence',duration:2*state.padding,cleaned:true}]:[]}):c.subsegments;
-                    const start=c.start-shift;shift+=durationRemoved;removed+=durationRemoved;
+                    const start=state.mode==='clip'?c.start:c.start-shift;shift+=durationRemoved;removed+=durationRemoved;
                     return {...c,start,duration:c.duration-durationRemoved,subsegments:parts,isCut:c.isCut||durationRemoved>0};
                 });
+                const oldRects=new Map([...document.querySelectorAll('.timeline-clip[data-clip-id]')].map(el=>[el.classList.contains('clip-v1')+'-'+el.dataset.clipId,el.getBoundingClientRect()]));
                 state.currentTime=0;state.showDetectedSilence=false;state.isMarked=false;
-                renderClips();setCutLabel('COMPLETED','success');sublineDot.className='subline-dot';sublineText.textContent='Removed '+removed.toFixed(2)+'s of dead air';
+                renderClips();
+                document.querySelectorAll('.timeline-clip[data-clip-id]').forEach(el=>{const old=oldRects.get(el.classList.contains('clip-v1')+'-'+el.dataset.clipId),now=el.getBoundingClientRect();if(old&&now.width>0&&el.animate)el.animate([{transformOrigin:'left center',transform:'translateX('+(old.left-now.left)+'px) scaleX('+(old.width/now.width)+')'},{transformOrigin:'left center',transform:'translateX(0) scaleX(1)'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'})});
+                setCutLabel('COMPLETED','success');sublineDot.className='subline-dot';sublineText.textContent='Removed '+removed.toFixed(2)+'s of dead air';
                 setTimeout(()=>{if(token!==operationId)return;lockPanel(false);updateMetrics()},2200);
+                },350);
             },mark?600:1050);
         });
         // --- 10. RESTART / RESET FUNCTIONALITY ---
@@ -2063,16 +2109,14 @@ body{background:#1b1b1b;height:100dvh;min-height:0;overflow:hidden}
             const clickX = e.clientX - rect.left;
             const pct = Math.max(0, Math.min(1, clickX / rect.width));
             state.currentTime = pct * BASE_SEQUENCE_DURATION;
-            const playheadPct = (state.currentTime / BASE_SEQUENCE_DURATION) * 100;
-            playheadLine.style.left = `calc(90px + ${playheadPct}% * ((100% - 90px) / 100))`;
-            timecodeDisplay.innerText = formatTimecode(state.currentTime);
+            refreshTransport();
         });
 
         // Transport Controls
         btnPlayPause.addEventListener('click', togglePlayPause);
-        btnGoStart.addEventListener('click', () => { state.currentTime = 0; });
-        btnStepBack.addEventListener('click', () => { state.currentTime = Math.max(0, state.currentTime - 1); });
-        btnStepForward.addEventListener('click', () => { state.currentTime = Math.min(BASE_SEQUENCE_DURATION, state.currentTime + 1); });
+        btnGoStart.addEventListener('click', () => { state.currentTime = 0; refreshTransport(); });
+        btnStepBack.addEventListener('click', () => { state.currentTime = Math.max(0, state.currentTime - 1); refreshTransport(); });
+        btnStepForward.addEventListener('click', () => { state.currentTime = Math.min(sequenceEnd(), state.currentTime + 1); refreshTransport(); });
 
         // Audio Mute toggle
         btnAudioMute.addEventListener('click', () => {
